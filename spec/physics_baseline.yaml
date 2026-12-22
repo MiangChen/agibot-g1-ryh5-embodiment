@@ -1,0 +1,84 @@
+# Hardware-level PhysX & actuator baseline for Agibot G1 (120s) + RY-H5.
+# Upper-level benchmark platforms may override task-specific gains in their own
+# adapter configs, but compiled USD uses these exact values as its baseline.
+schema_version: "1.0"
+
+articulation:
+  root_prim: /G1
+  enabled_self_collisions: false
+  solver_position_iteration_count: 16
+  solver_velocity_iteration_count: 2
+
+hand_rigid_bodies:
+  disable_gravity: true
+  max_depenetration_velocity: 2.0
+  collision_approximation: convexHull
+  contact_offset_m: 0.002
+  rest_offset_m: 0.0
+
+hand_contact_material:
+  usd_path: /G1/Looks/RYH5CompliantMaterial
+  static_friction: 1.8
+  dynamic_friction: 1.5
+  restitution: 0.0
+  compliant_contact_stiffness: 4000.0
+  compliant_contact_damping: 30.0
+  friction_combine_mode: max
+  restitution_combine_mode: min
+
+collision_exclusions:
+  - [arm_r_end_link, right_h5_base_link]
+  - [arm_l_end_link, left_h5_base_link]
+
+hand_joint_defaults:
+  armature: 0.004
+  joint_friction: 0.02
+  max_joint_velocity_deg_s: 180.0
+  proximal_suffixes: ["11", "12", "21", "31", "41", "51"]
+  proximal_drive:
+    type: force
+    stiffness: 28.0
+    damping: 2.2
+    max_force: 5.0
+  distal_drive:
+    type: force
+    stiffness: 18.0
+    damping: 1.5
+    max_force: 3.0
+
+# Reference actuator groups for Isaac Lab / RUABench / downstream adapters.
+actuators:
+  torso:
+    joint_names_expr: [idx01_body_joint1, idx02_body_joint2]
+    stiffness: 6000.0
+    damping: 600.0
+    effort_limit_sim: 250.0
+  head:
+    joint_names_expr: [idx11_head_joint1, idx12_head_joint2]
+    stiffness: 500.0
+    damping: 50.0
+    effort_limit_sim: 50.0
+  arm_shoulder:
+    joint_names_expr: ["idx(21|22|23|24|61|62|63|64)_arm_(l|r)_joint[1-4]"]
+    stiffness: 4000.0
+    damping: 400.0
+    effort_limit_sim: 60.0
+  arm_wrist:
+    joint_names_expr: ["idx(25|26|27|65|66|67)_arm_(l|r)_joint[5-7]"]
+    stiffness: 2000.0
+    damping: 200.0
+    effort_limit_sim: 30.0
+  hand_proximal:
+    joint_names_expr: ["(right|left)_h5_(mjoint11|mjoint12|sjoint21|zjoint31|wjoint41|xjoint51)"]
+    stiffness: 28.0
+    damping: 2.2
+    effort_limit_sim: 5.0
+    armature: 0.004
+    friction: 0.02
+  hand_distal:
+    joint_names_expr: ["(right|left)_h5_(mjoint13|sjoint22|sjoint23|zjoint32|zjoint33|wjoint42|wjoint43|xjoint52|xjoint53)"]
+    stiffness: 18.0
+    damping: 1.5
+    effort_limit_sim: 3.0
+    armature: 0.004
+    friction: 0.02

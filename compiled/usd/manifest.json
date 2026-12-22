@@ -1,0 +1,374 @@
+{
+  "embodiment_id": "agibot_g1_120s_ryh5",
+  "version": "1.0.0",
+  "usd_file": "compiled/usd/g1_ryh5.usda",
+  "self_contained_base": "g1_base/robot.usda",
+  "articulation_roots": [
+    "/G1"
+  ],
+  "active_rigid_bodies": 64,
+  "active_joints": 64,
+  "ryh5_meshes": 42,
+  "hands": {
+    "right_hand": {
+      "base_body_path": "/G1/right_h5_base_link",
+      "palm_path": "/G1/right_h5_base_link/right_palm",
+      "tcp_path": "/G1/right_h5_base_link/right_tcp",
+      "zero_world_h5": [
+        0.13468061486932892,
+        -0.91319760995589,
+        0.9523561753111908
+      ],
+      "zero_world_palm": [
+        0.13100007176242776,
+        -0.8964994316101074,
+        0.95350015171851
+      ]
+    },
+    "left_hand": {
+      "base_body_path": "/G1/left_h5_base_link",
+      "palm_path": "/G1/left_h5_base_link/left_palm",
+      "tcp_path": "/G1/left_h5_base_link/left_tcp",
+      "zero_world_h5": [
+        0.13468055652555,
+        0.9110982138208674,
+        0.9523559208531555
+      ],
+      "zero_world_palm": [
+        0.13100001220305893,
+        0.8944000368118284,
+        0.9534999128613482
+      ]
+    }
+  },
+  "cameras": {
+    "head": {
+      "name": "head",
+      "prim_path": "/G1/body_link2/Head_Camera",
+      "parent_path": "/G1/body_link2",
+      "resolution": [
+        1280,
+        800
+      ]
+    },
+    "right_wrist": {
+      "name": "right_wrist",
+      "prim_path": "/G1/right_h5_base_link/right_palm/Right_Wrist_Camera",
+      "parent_path": "/G1/right_h5_base_link/right_palm",
+      "resolution": [
+        848,
+        480
+      ]
+    },
+    "left_wrist": {
+      "name": "left_wrist",
+      "prim_path": "/G1/left_h5_base_link/left_palm/Left_Wrist_Camera",
+      "parent_path": "/G1/left_h5_base_link/left_palm",
+      "resolution": [
+        848,
+        480
+      ]
+    }
+  },
+  "spec_sha256": {
+    "assembly.yaml": "4d69b39a1ce54d2afaacb4295a79a550f1c2856226c9d64c3c4808ae904c4b7e",
+    "cameras.yaml": "68be94da0263f049f64261fc77fc5ded1237460eb859ce145e679152b83eca4b",
+    "physics_baseline.yaml": "6969fce5e47e1b8934a2b98c82ed9580d25db86319d0e9e8695d360eb388538a"
+  },
+  "mesh_summary": {
+    "right_h5_base_link": {
+      "stl": "right/base_link.STL",
+      "stl_sha256": "1152f2d9709208f5e9d4c5828273a9a6ad16f2eaca236f755bc49606e8adaa94",
+      "visual_tris": 52386,
+      "hull_tris": 1820,
+      "mass_kg": 0.344709693712471
+    },
+    "right_h5_mlink11": {
+      "stl": "right/mlink11.STL",
+      "stl_sha256": "909213776d834384c08dc1a98f695f30597af13677abdc0e4342bce8b01b0fec",
+      "visual_tris": 11642,
+      "hull_tris": 1894,
+      "mass_kg": 0.010539
+    },
+    "right_h5_mlink12": {
+      "stl": "right/mlink12.STL",
+      "stl_sha256": "0a7a0ebf36e349cb868772f31c37b9e3d2c2a9c664350227380d320eccf1c8ec",
+      "visual_tris": 5800,
+      "hull_tris": 1554,
+      "mass_kg": 0.017882
+    },
+    "right_h5_mlink13": {
+      "stl": "right/mlink13.STL",
+      "stl_sha256": "5d91c19652316629ffe5df5537bec636c805101947457e2b2a66db293277421e",
+      "visual_tris": 6604,
+      "hull_tris": 1546,
+      "mass_kg": 0.0081777
+    },
+    "right_h5_mlink14": {
+      "stl": "right/mlink14.STL",
+      "stl_sha256": "78254cc826d350cced303994a3e31fcaf0347a0bbf4c6309f808c3cc9f1576b1",
+      "visual_tris": 9958,
+      "hull_tris": 2160,
+      "mass_kg": 0.0045324
+    },
+    "right_h5_slink21": {
+      "stl": "right/slink21.STL",
+      "stl_sha256": "b9eebdca0faa28ae19648189a7929eff15600d3e24faf1335bd45ce7b9f33787",
+      "visual_tris": 11566,
+      "hull_tris": 1962,
+      "mass_kg": 0.0100088214874475
+    },
+    "right_h5_slink22": {
+      "stl": "right/slink22.STL",
+      "stl_sha256": "f7d7f0b2048b040ec2287c895fa2153314d70e885f12966d026b38868e4193d1",
+      "visual_tris": 7652,
+      "hull_tris": 1994,
+      "mass_kg": 0.0068867728311622
+    },
+    "right_h5_slink23": {
+      "stl": "right/slink23.STL",
+      "stl_sha256": "0aac66358a1a3112be46553a1ba8a485707141ac793394b811eac6a8fd4c6fca",
+      "visual_tris": 5328,
+      "hull_tris": 1716,
+      "mass_kg": 0.00428284743980848
+    },
+    "right_h5_slink24": {
+      "stl": "right/slink24.STL",
+      "stl_sha256": "754012e5f2aafeee1cebda3a1e308a4ff3827ba8e329a83e10a5aa9eaf86a5a2",
+      "visual_tris": 9204,
+      "hull_tris": 2520,
+      "mass_kg": 0.00487446160031583
+    },
+    "right_h5_zlink31": {
+      "stl": "right/zlink31.STL",
+      "stl_sha256": "494fb9d80a9b9a3ee039176ed188d9ad86a69f0924c0c2db6a5322e0333895b5",
+      "visual_tris": 11116,
+      "hull_tris": 2082,
+      "mass_kg": 0.0115087724069481
+    },
+    "right_h5_zlink32": {
+      "stl": "right/zlink32.STL",
+      "stl_sha256": "123907e0a0f077dba22807285d64c2a46423bc78b2183617418ab72266018b7f",
+      "visual_tris": 7618,
+      "hull_tris": 1970,
+      "mass_kg": 0.00794011111453959
+    },
+    "right_h5_zlink33": {
+      "stl": "right/zlink33.STL",
+      "stl_sha256": "bb4c22e180807e16ab05566ae5490dd9ff77f44af8d7b7fa5903fa93da243bc7",
+      "visual_tris": 5332,
+      "hull_tris": 1708,
+      "mass_kg": 0.00428295286566586
+    },
+    "right_h5_zlink34": {
+      "stl": "right/zlink34.STL",
+      "stl_sha256": "02a785b654ea3b432cc3a2362c19bb188032dd6e8ce51fe73c83bc8955115fa3",
+      "visual_tris": 9202,
+      "hull_tris": 2526,
+      "mass_kg": 0.00487459021026328
+    },
+    "right_h5_wlink41": {
+      "stl": "right/wlink41.STL",
+      "stl_sha256": "9c78db5da39f38ea46fbe1f081cba288ee2f9fecf93f01710d689ad33231b423",
+      "visual_tris": 11566,
+      "hull_tris": 1962,
+      "mass_kg": 0.0100088602036856
+    },
+    "right_h5_wlink42": {
+      "stl": "right/wlink42.STL",
+      "stl_sha256": "2e2faa98b0128d4b2eaa6fb4edb482016088f05d1eacc1effd823feb712eb1c7",
+      "visual_tris": 7652,
+      "hull_tris": 1994,
+      "mass_kg": 0.00688675954297352
+    },
+    "right_h5_wlink43": {
+      "stl": "right/wlink43.STL",
+      "stl_sha256": "f7cf136df196e04e84196d63e7a76b647b5860e363332254f95a275e85fe06dd",
+      "visual_tris": 5328,
+      "hull_tris": 1716,
+      "mass_kg": 0.00428295529076498
+    },
+    "right_h5_wlink44": {
+      "stl": "right/wlink44.STL",
+      "stl_sha256": "db6a3cff2a49f5358153c098c89b77c11744de317661e68fa0e568e980403211",
+      "visual_tris": 9216,
+      "hull_tris": 2518,
+      "mass_kg": 0.00487455469534183
+    },
+    "right_h5_xlink51": {
+      "stl": "right/xlink51.STL",
+      "stl_sha256": "7ce06f44b55257b41b4b907ca24f586438829ad2b30451a9e33b4284d30700b2",
+      "visual_tris": 11010,
+      "hull_tris": 1994,
+      "mass_kg": 0.0
+    },
+    "right_h5_xlink52": {
+      "stl": "right/xlink52.STL",
+      "stl_sha256": "84bf7a4c1b610f601717d454bb897b1bcc551f99ade26d0b4281c855db7e9c18",
+      "visual_tris": 7366,
+      "hull_tris": 2072,
+      "mass_kg": 0.00569495264272903
+    },
+    "right_h5_xlink53": {
+      "stl": "right/xlink53.STL",
+      "stl_sha256": "2142832b4df3d03fc4d96ca2ffb60933a6d95bbcaafc07cd12a51b7a6a9bee4e",
+      "visual_tris": 5312,
+      "hull_tris": 1724,
+      "mass_kg": 0.00428288910136026
+    },
+    "right_h5_xlink54": {
+      "stl": "right/xlink54.STL",
+      "stl_sha256": "80f465160a20114bffe89db6bcaa70e536b531f3567e07e21060c1b21da5b014",
+      "visual_tris": 9224,
+      "hull_tris": 2528,
+      "mass_kg": 0.00487440004059837
+    },
+    "left_h5_base_link": {
+      "stl": "left/base_link.STL",
+      "stl_sha256": "386fe5e8d42ec32288b7eecb0abea7f29e8e9f326a05bba3820a97b8d6c56740",
+      "visual_tris": 35464,
+      "hull_tris": 1808,
+      "mass_kg": 0.17117
+    },
+    "left_h5_mlink11": {
+      "stl": "left/mlink11.STL",
+      "stl_sha256": "8d05fc8e8f57e93af969e27595ecb5e7b3b7d82452d80d35420f6f7e22829d5e",
+      "visual_tris": 13310,
+      "hull_tris": 1894,
+      "mass_kg": 0.01138
+    },
+    "left_h5_mlink12": {
+      "stl": "left/mlink12.STL",
+      "stl_sha256": "4f49910a9510c3c8a8e424a6d83c8c8f90530c0a1efc8a4032454d105e2c0b27",
+      "visual_tris": 5802,
+      "hull_tris": 1548,
+      "mass_kg": 0.017882
+    },
+    "left_h5_mlink13": {
+      "stl": "left/mlink13.STL",
+      "stl_sha256": "01f0188f970ff3140cf2516432763bcc536d79a9dc7fdf0e2033a0a9e2ef406f",
+      "visual_tris": 6622,
+      "hull_tris": 1548,
+      "mass_kg": 0.008177
+    },
+    "left_h5_mlink14": {
+      "stl": "left/mlink14.STL",
+      "stl_sha256": "db2908e92f8b8065655b88bd733ad97f58229206cde3aff6f2da65d79cc3d13e",
+      "visual_tris": 9917,
+      "hull_tris": 2152,
+      "mass_kg": 0.0045328
+    },
+    "left_h5_slink21": {
+      "stl": "left/slink21.STL",
+      "stl_sha256": "a2c16e73244082804c0ad8751af9fe043ad23e4ca707b352d69f19e4517321a2",
+      "visual_tris": 11566,
+      "hull_tris": 1964,
+      "mass_kg": 0.010009
+    },
+    "left_h5_slink22": {
+      "stl": "left/slink22.STL",
+      "stl_sha256": "3b833e5515199ef25a3a1fc22a91e6fb2d89469288cf09c0df569457a5e95f4a",
+      "visual_tris": 7650,
+      "hull_tris": 1994,
+      "mass_kg": 0.0068868
+    },
+    "left_h5_slink23": {
+      "stl": "left/slink23.STL",
+      "stl_sha256": "21cc1c2ebe46999f280d37c42add38ee477dda28d0f90406644722500961eb2b",
+      "visual_tris": 5326,
+      "hull_tris": 1704,
+      "mass_kg": 0.004283
+    },
+    "left_h5_slink24": {
+      "stl": "left/slink24.STL",
+      "stl_sha256": "147652c73be6bad70d2bb0c367ce5f9164be8c237988ccc92771fc6334fc4bb1",
+      "visual_tris": 9202,
+      "hull_tris": 2516,
+      "mass_kg": 0.0048744
+    },
+    "left_h5_zlink31": {
+      "stl": "left/zlink31.STL",
+      "stl_sha256": "0bc3267acd2580ebf10ecd63de5c42b1ac0a93a62d62167444b27c7b9731aef1",
+      "visual_tris": 11116,
+      "hull_tris": 2086,
+      "mass_kg": 0.011509
+    },
+    "left_h5_zlink32": {
+      "stl": "left/zlink32.STL",
+      "stl_sha256": "72cecf87fc484139c9baf6d89303d55ae63638e667f5668c1ceb24e260a9f6ea",
+      "visual_tris": 7620,
+      "hull_tris": 1972,
+      "mass_kg": 0.0079401
+    },
+    "left_h5_zlink33": {
+      "stl": "left/zlink33.STL",
+      "stl_sha256": "4d0ad7567d80b221598d8128831c528429c3bdca466d77372b267297afdb8665",
+      "visual_tris": 5332,
+      "hull_tris": 1706,
+      "mass_kg": 0.0042829
+    },
+    "left_h5_zlink34": {
+      "stl": "left/zlink34.STL",
+      "stl_sha256": "138cb00f27061e5f96329d1b7ff728242105588a3c63e16d67eabdced6e35604",
+      "visual_tris": 9204,
+      "hull_tris": 2522,
+      "mass_kg": 0.0048745
+    },
+    "left_h5_wlink41": {
+      "stl": "left/wlink41.STL",
+      "stl_sha256": "437731dc69db21647b5a8809ce240db94d422c48c75bc38c8d26c5ddeed1cc76",
+      "visual_tris": 11566,
+      "hull_tris": 1964,
+      "mass_kg": 0.010009
+    },
+    "left_h5_wlink42": {
+      "stl": "left/wlink42.STL",
+      "stl_sha256": "1b359d6a01cd285d0ce550d0cfe2fa6993f8b37f753a56db8ed700568bbbad80",
+      "visual_tris": 7652,
+      "hull_tris": 1996,
+      "mass_kg": 0.0068868
+    },
+    "left_h5_wlink43": {
+      "stl": "left/wlinkt43.STL",
+      "stl_sha256": "887ee97d5006a68a111b30f244ce44b405bb107f8210f844a3520e97c9abe5c1",
+      "visual_tris": 5328,
+      "hull_tris": 1716,
+      "mass_kg": 0.0042829
+    },
+    "left_h5_wlink44": {
+      "stl": "left/wlink44.STL",
+      "stl_sha256": "f9156796b9baf9b3bdccd16059e9af35006d42ad2583fd5e72520230502875d1",
+      "visual_tris": 9242,
+      "hull_tris": 2532,
+      "mass_kg": 0.0048745
+    },
+    "left_h5_xlink51": {
+      "stl": "left/xlink51.STL",
+      "stl_sha256": "97d5265f491b2dc2debac3ea1e6ccb0a46081172699f9d8a7f6c573bd93f1afb",
+      "visual_tris": 11010,
+      "hull_tris": 1992,
+      "mass_kg": 1e-06
+    },
+    "left_h5_xlink52": {
+      "stl": "left/xlink52.STL",
+      "stl_sha256": "e447e8989606c1db12721ef478bb20e516cdceeaef044d544d8d4985a3f0d905",
+      "visual_tris": 7366,
+      "hull_tris": 2076,
+      "mass_kg": 0.0056949
+    },
+    "left_h5_xlink53": {
+      "stl": "left/xlink53.STL",
+      "stl_sha256": "efc8a63048fca32d5b3f3c5360821b42ffb25b41883f49e559c416b2a3b28998",
+      "visual_tris": 5312,
+      "hull_tris": 1718,
+      "mass_kg": 0.0042829
+    },
+    "left_h5_xlink54": {
+      "stl": "left/xlink54.STL",
+      "stl_sha256": "62814d0145a12b650e2260adb35bf43a7d1389abe4d3976ba358a051e14cd39e",
+      "visual_tris": 9204,
+      "hull_tris": 2518,
+      "mass_kg": 0.0048744
+    }
+  }
+}

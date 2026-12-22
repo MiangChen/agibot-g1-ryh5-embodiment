@@ -1,0 +1,186 @@
+# Single Source of Truth (SSOT) for Agibot G1 (120s) + Ruiyan RY-H5 Assembly.
+# All downstream compiled assets (URDF, OpenUSD, MJCF/IK manifests) are generated
+# exclusively from this spec + raw_sources/. Never edit compiled/ by hand.
+schema_version: "1.0"
+embodiment_id: agibot_g1_120s_ryh5
+version: "1.0.0"
+
+sources:
+  g1_base_dir: raw_sources/agibot_g1_120s
+  ryh5_dir: raw_sources/ry_h5_0615
+  ryh5_left_urdf: raw_sources/ry_h5_0615/0615L.urdf
+  ryh5_right_urdf: raw_sources/ry_h5_0615/0615R.urdf
+  ryh5_meshes_dir: raw_sources/ry_h5_0615/meshes
+  calibration_assembled_urdf: raw_sources/calibration_12181/g1_assembled/g1_ryh5.urdf
+  calibration_cameras_json: raw_sources/calibration_12181/g1_assembled/cameras.json
+
+outputs:
+  urdf_dir: compiled/urdf
+  urdf_file: compiled/urdf/g1_ryh5.urdf
+  usd_dir: compiled/usd
+  usd_file: compiled/usd/g1_ryh5.usda
+  ik_dir: compiled/ik
+  ik_solver_config: compiled/ik/g1_solver.yaml
+  manifest_file: compiled/manifest.json
+
+# Original G1 parallel-gripper prims & joints deactivated when mounting RY-H5.
+deactivated_base_prims:
+  - loop_joints
+  - gripper_l_base_link
+  - gripper_l_inner_link1
+  - gripper_l_inner_link2
+  - gripper_l_inner_link3
+  - gripper_l_inner_link4
+  - gripper_l_inner_link5
+  - gripper_l_outer_link1
+  - gripper_l_outer_link2
+  - gripper_l_outer_link3
+  - gripper_l_outer_link4
+  - gripper_l_outer_link5
+  - gripper_l_center_link
+  - gripper_r_base_link
+  - gripper_r_inner_link1
+  - gripper_r_inner_link2
+  - gripper_r_inner_link3
+  - gripper_r_inner_link4
+  - gripper_r_inner_link5
+  - gripper_r_outer_link1
+  - gripper_r_outer_link2
+  - gripper_r_outer_link3
+  - gripper_r_outer_link4
+  - gripper_r_outer_link5
+  - gripper_r_center_link
+
+deactivated_base_joints:
+  - idx61_ee_l_joint
+  - idx31_gripper_l_inner_joint1
+  - idx32_gripper_l_inner_joint3
+  - idx33_gripper_l_inner_joint4
+  - idx34_gripper_l_inner_joint5
+  - idx39_gripper_l_inner_joint2
+  - idx41_gripper_l_outer_joint1
+  - idx42_gripper_l_outer_joint3
+  - idx43_gripper_l_outer_joint4
+  - idx44_gripper_l_outer_joint5
+  - idx49_gripper_l_outer_joint2
+  - idx52_gripper_l_center_joint
+  - idx91_ee_r_joint
+  - idx71_gripper_r_inner_joint1
+  - idx72_gripper_r_inner_joint3
+  - idx73_gripper_r_inner_joint4
+  - idx74_gripper_r_inner_joint5
+  - idx79_gripper_r_inner_joint2
+  - idx81_gripper_r_outer_joint1
+  - idx82_gripper_r_outer_joint3
+  - idx83_gripper_r_outer_joint4
+  - idx84_gripper_r_outer_joint5
+  - idx89_gripper_r_outer_joint2
+  - idx92_gripper_r_center_joint
+
+# Calibrated wrist-to-hand mounting chains (episode_12181 fixed-housing calibration).
+# Editing any xyz_m or rpy_rad below directly updates compiled URDF and OpenUSD.
+mounts:
+  right_hand:
+    side: right
+    parent_frame: arm_r_end_link
+    mount_joint_name: idx91_right_h5_mount_joint
+    tcp_frame: right_tcp
+    palm_frame: right_palm
+    h5_frame: right_H5
+    usd_body_frame: right_h5_base_link
+    # Chain: arm_r_end_link -> right_tcp -> right_palm -> right_H5
+    tcp_in_parent:
+      xyz_m: [0.0, 0.0, 0.0005]
+      rpy_rad: [0.0, 0.0, -1.57079632679]
+    palm_in_tcp:
+      xyz_m: [8.71279265369e-19, 5.08590345267e-19, -2.77555756156e-17]
+      rpy_rad: [-1.57079632679, -1.57079632679, 0.0]
+    h5_in_palm:
+      xyz_m: [0.0166981781414, -0.00114397985455, -0.0036805429627]
+      rpy_rad: [0.660681680798, 1.54675233358, 0.668188073744]
+  left_hand:
+    side: left
+    parent_frame: arm_l_end_link
+    mount_joint_name: idx61_left_h5_mount_joint
+    tcp_frame: left_tcp
+    palm_frame: left_palm
+    h5_frame: left_H5
+    usd_body_frame: left_h5_base_link
+    # Chain: arm_l_end_link -> left_tcp -> left_palm -> left_H5
+    tcp_in_parent:
+      xyz_m: [0.0, 0.0, 0.0005]
+      rpy_rad: [0.0, 0.0, -1.57079632679]
+    palm_in_tcp:
+      xyz_m: [8.71279265369e-19, -5.08590345267e-19, -2.77555756156e-17]
+      rpy_rad: [1.57079632679, -1.57079632679, 0.0]
+    h5_in_palm:
+      xyz_m: [0.0166981781414, 0.00114397985455, -0.0036805429627]
+      rpy_rad: [-0.660681680798, 1.54675233358, -0.668188073744]
+
+# G1 arm revolute joint limits synchronized with hardware reference (radians).
+arm_joints:
+  left:
+    idx21_arm_l_joint1: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx22_arm_l_joint2: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx23_arm_l_joint3: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx24_arm_l_joint4: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx25_arm_l_joint5: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx26_arm_l_joint6: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx27_arm_l_joint7: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+  right:
+    idx61_arm_r_joint1: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx62_arm_r_joint2: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx63_arm_r_joint3: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx64_arm_r_joint4: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx65_arm_r_joint5: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx66_arm_r_joint6: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+    idx67_arm_r_joint7: {axis: [0, 0, 1], lower_rad: -3.141592653589793, upper_rad: 3.141592653589793}
+
+# RY-H5 6-channel active command -> 15 active revolute joint mapping (0615L/R).
+hand_mapping:
+  active_channels:
+    - {name: thumb_rotation, max_deg: 135.0}
+    - {name: thumb_bend, max_deg: 45.0}
+    - {name: index, max_deg: 90.0}
+    - {name: middle, max_deg: 90.0}
+    - {name: ring, max_deg: 90.0}
+    - {name: pinky, max_deg: 90.0}
+  joint_order:
+    - mjoint11
+    - mjoint12
+    - mjoint13
+    - sjoint21
+    - sjoint22
+    - sjoint23
+    - zjoint31
+    - zjoint32
+    - zjoint33
+    - wjoint41
+    - wjoint42
+    - wjoint43
+    - xjoint51
+    - xjoint52
+    - xjoint53
+  joint_limits_rad:
+    mjoint11: [0.0, 2.27]
+    mjoint12: [0.0, 0.785]
+    mjoint13: [0.0, 0.913]
+    sjoint21: [0.0, 1.57]
+    sjoint22: [0.0, 1.82]
+    sjoint23: [0.0, 0.81]
+    zjoint31: [0.0, 1.57]
+    zjoint32: [0.0, 1.82]
+    zjoint33: [0.0, 0.81]
+    wjoint41: [0.0, 1.57]
+    wjoint42: [0.0, 1.82]
+    wjoint43: [0.0, 0.81]
+    xjoint51: [0.0, 1.57]
+    xjoint52: [0.0, 1.82]
+    xjoint53: [0.0, 0.81]
+  # 5th-order degree polynomials: PIP_deg = polyval(coeffs, MCP_deg); DIP_deg = MCP_deg (clipped).
+  pip_polynomials_deg:
+    thumb: [2.608695451123226e-7, -3.767378659478008e-5, 0.0021938467825287455, -0.0750460170208145, 2.6149131794980787, 0.07229526876532712]
+    index: [-3.165836419625452e-10, 3.375077694073263e-8, 1.4226203416690038e-5, 0.0008700587110865065, 0.7415826805031832, 0.0009504681330759783]
+    middle: [-3.165836419625452e-10, 3.375077694073263e-8, 1.4226203416690038e-5, 0.0008700587110865065, 0.7415826805031832, 0.0009504681330759783]
+    ring: [-8.718365564212979e-10, 2.7020810946574795e-7, -1.8913072951744384e-5, -0.0037483684585433263, 1.4069374583000513, 0.004368415527925759]
+    pinky: [-3.165836419625452e-10, 3.375077694073263e-8, 1.4226203416690038e-5, 0.0008700587110865065, 0.7415826805031832, 0.0009504681330759783]

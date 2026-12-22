@@ -1,0 +1,79 @@
+# GenieSim IK solver configuration for Agibot G1 (120s) + RY-H5 embodiment.
+optimizer:
+  initial_step: 1e-5
+  xtol_rel: 1.0e-7
+  ftol_rel: 1.0e-7
+  maxeval: 1000
+  maxtime: 0.05
+  gradient_eps: 1e-8
+
+objectives:
+  cartesian_space:
+    - name: "end_effector"
+      position: {weight: 60.0, use_groove: true}
+      orientation: {weight: 20.0, use_groove: true}
+
+  joint_space:
+    weights:
+      joint_1: 1.2
+      joint_2: 1.2
+      joint_3: 1.2
+      joint_4: 1.0
+      joint_5: 0.8
+      joint_6: 0.8
+      joint_7: 0.8
+    velocity: {weight: 0.5, use_groove: true}
+    acceleration: {weight: 0.1, use_groove: true}
+    jerk: {weight: 0.0, use_groove: true}
+    limits: {weight: 2.0, use_groove: true}
+
+active_joints:
+  head:
+    - idx03_head_yaw_joint
+    - idx04_head_pitch_joint
+
+  left_arm:
+    - idx05_left_arm_joint1
+    - idx06_left_arm_joint2
+    - idx07_left_arm_joint3
+    - idx08_left_arm_joint4
+    - idx09_left_arm_joint5
+    - idx10_left_arm_joint6
+    - idx11_left_arm_joint7
+
+  right_arm:
+    - idx12_right_arm_joint1
+    - idx13_right_arm_joint2
+    - idx14_right_arm_joint3
+    - idx15_right_arm_joint4
+    - idx16_right_arm_joint5
+    - idx17_right_arm_joint6
+    - idx18_right_arm_joint7
+
+  reduced_left_arm:
+    - idx05_left_arm_joint1
+    - idx06_left_arm_joint2
+    - idx07_left_arm_joint3
+    - idx08_left_arm_joint4
+    - idx09_left_arm_joint5
+
+  reduced_right_arm:
+    - idx12_right_arm_joint1
+    - idx13_right_arm_joint2
+    - idx14_right_arm_joint3
+    - idx15_right_arm_joint4
+    - idx16_right_arm_joint5
+
+target_links:
+  head:
+    base: arm_base_link
+    target:
+      - head_pitch_link
+  left_arm:
+    base: arm_base_link
+    target:
+      - arm_left_link7
+  right_arm:
+    base: arm_base_link
+    target:
+      - arm_right_link7

@@ -1,0 +1,23 @@
+{
+  "head": {
+    "prim": "/World/A2D/lift/torso/chest/head_fit",
+    "resolution": [
+      1280,
+      800
+    ]
+  },
+  "right": {
+    "prim": "/World/A2D/lift/torso/chest/right_arm_joint1_body/right_arm_joint2_body/right_arm_joint3_body/right_arm_joint4_body/right_arm_joint5_body/right_arm_joint6_body/right_arm_joint7_body/right_palm/right_wrist_fit",
+    "resolution": [
+      848,
+      480
+    ]
+  },
+  "left": {
+    "prim": "/World/A2D/lift/torso/chest/left_arm_joint1_body/left_arm_joint2_body/left_arm_joint3_body/left_arm_joint4_body/left_arm_joint5_body/left_arm_joint6_body/left_arm_joint7_body/left_palm/left_wrist_fit",
+    "resolution": [
+      848,
+      480
+    ]
+  }
+}

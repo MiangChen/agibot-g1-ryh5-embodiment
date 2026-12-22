@@ -1,0 +1,1428 @@
+<robot
+  name="0615L">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.004214 -0.00056738 0.056936"
+        rpy="0 0 0" />
+      <mass
+        value="0.17117" />
+      <inertia
+        ixx="0.00023364"
+        ixy="-4.1366E-07"
+        ixz="4.3196E-06"
+        iyy="0.00014448"
+        iyz="3.9771E-06"
+        izz="0.00010117" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="mlink11">
+    <inertial>
+      <origin
+        xyz="-0.0058341 -0.00057794 0.0093937"
+        rpy="0 0 0" />
+      <mass
+        value="0.01138" />
+      <inertia
+        ixx="8.3467E-07"
+        ixy="-2.2179E-08"
+        ixz="-1.4997E-07"
+        iyy="1.1089E-06"
+        iyz="-1.2039E-08"
+        izz="1.0053E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink11.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink11.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="mjoint11"
+    type="revolute">
+    <origin
+      xyz="0.01345 -0.022 0.038"
+      rpy="0 0 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="mlink11" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="2.27"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="mlink12">
+    <inertial>
+      <origin
+        xyz="-0.01929 0.0041666 3.625E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.017882" />
+      <inertia
+        ixx="1.5415E-06"
+        ixy="5.6128E-07"
+        ixz="3.7314E-11"
+        iyy="3.8397E-06"
+        iyz="-4.1256E-11"
+        izz="3.6781E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink12.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink12.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="mjoint12"
+    type="revolute">
+    <origin
+      xyz="-0.010466 -0.00084169 0.0107"
+      rpy="1.5708 0 0.080247" />
+    <parent
+      link="mlink11" />
+    <child
+      link="mlink12" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.785"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="mlink13">
+    <inertial>
+      <origin
+        xyz="-0.014964 0.0066103 -7.1024E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.008177" />
+      <inertia
+        ixx="8.9128E-07"
+        ixy="7.0533E-07"
+        ixz="-5.5686E-10"
+        iyy="1.3449E-06"
+        iyz="2.156E-10"
+        izz="1.7346E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink13.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.89804 0.91765 0.92941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink13.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="mjoint13"
+    type="revolute">
+    <origin
+      xyz="-0.040326 0.011783 0"
+      rpy="0 0 0" />
+    <parent
+      link="mlink12" />
+    <child
+      link="mlink13" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.913"
+      effort="0"
+      velocity="0" />
+    <mimic joint="mjoint12" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="mlink14">
+    <inertial>
+      <origin
+        xyz="-0.010851 -0.0010084 -0.013249"
+        rpy="0 0 0" />
+      <mass
+        value="0.0045328" />
+      <inertia
+        ixx="5.5586E-07"
+        ixy="7.2503E-09"
+        ixz="3.6798E-08"
+        iyy="4.8338E-07"
+        iyz="4.9856E-09"
+        izz="1.2214E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink14.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.3098 0.3098 0.3098 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/mlink14.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="mjoint14"
+    type="revolute">
+    <origin
+      xyz="-0.022585 0.038219 0.00016628"
+      rpy="-1.5742 -0.10528 0.73873" />
+    <parent
+      link="mlink13" />
+    <child
+      link="mlink14" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="slink21">
+    <inertial>
+      <origin
+        xyz="-0.015711 -0.0026149 7.0798E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.010009" />
+      <inertia
+        ixx="6.7801E-07"
+        ixy="-1.9238E-07"
+        ixz="-7.2488E-11"
+        iyy="1.7185E-06"
+        iyz="4.5525E-11"
+        izz="1.5882E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink21.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink21.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sjoint21"
+    type="revolute">
+    <origin
+      xyz="-0.006997 -0.029996 0.11429"
+      rpy="3.1416 1.4695 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="slink21" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="slink22">
+    <inertial>
+      <origin
+        xyz="-0.011656 -0.0014976 7.5639E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0068868" />
+      <inertia
+        ixx="3.3368E-07"
+        ixy="-2.1814E-08"
+        ixz="-2.7692E-11"
+        iyy="5.0303E-07"
+        iyz="1.263E-11"
+        izz="4.7032E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink22.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink22.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sjoint22"
+    type="revolute">
+    <origin
+      xyz="-0.035 -0.002 0"
+      rpy="0 0 0" />
+    <parent
+      link="slink21" />
+    <child
+      link="slink22" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.82"
+      effort="0"
+      velocity="0" />
+    <mimic joint="sjoint21" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="slink23">
+    <inertial>
+      <origin
+        xyz="-0.0086504 -0.0011498 5.3978E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.004283" />
+      <inertia
+        ixx="1.3092E-07"
+        ixy="-2.8965E-08"
+        ixz="7.0665E-10"
+        iyy="2.5219E-07"
+        iyz="-7.0983E-10"
+        izz="2.0641E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink23.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink23.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sjoint23"
+    type="revolute">
+    <origin
+      xyz="-0.024967 -0.0016339 0"
+      rpy="0 0 0" />
+    <parent
+      link="slink22" />
+    <child
+      link="slink23" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.81"
+      effort="0"
+      velocity="0" />
+    <mimic joint="sjoint21" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="slink24">
+    <inertial>
+      <origin
+        xyz="-0.00012915 -0.003682 -0.0030087"
+        rpy="0 0 0" />
+      <mass
+        value="0.0048744" />
+      <inertia
+        ixx="1.4686E-07"
+        ixy="-3.3917E-10"
+        ixz="8.0914E-10"
+        iyy="1.7236E-07"
+        iyz="-2.6921E-08"
+        izz="8.038E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink24.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/slink24.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="sjoint24"
+    type="revolute">
+    <origin
+      xyz="-0.016908 -0.00045042 0"
+      rpy="-1.5708 1.5626 1.4901" />
+    <parent
+      link="slink23" />
+    <child
+      link="slink24" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="zlink31">
+    <inertial>
+      <origin
+        xyz="-0.018341 -0.0036727 3.469E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.011509" />
+      <inertia
+        ixx="8.1042E-07"
+        ixy="-3.2001E-07"
+        ixz="-5.2564E-11"
+        iyy="2.362E-06"
+        iyz="7.0811E-11"
+        izz="2.2653E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink31.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink31.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="zjoint31"
+    type="revolute">
+    <origin
+      xyz="-0.006997 -0.0099364 0.11514"
+      rpy="3.1416 1.5319 1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="zlink31" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="zlink32">
+    <inertial>
+      <origin
+        xyz="-0.014071 -0.001262 6.6456E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0079401" />
+      <inertia
+        ixx="4.111E-07"
+        ixy="-2.4403E-08"
+        ixz="-1.7985E-11"
+        iyy="7.7617E-07"
+        iyz="3.8451E-12"
+        izz="7.4452E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink32.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink32.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="zjoint32"
+    type="revolute">
+    <origin
+      xyz="-0.039841 -0.0040907 0"
+      rpy="0 0 0" />
+    <parent
+      link="zlink31" />
+    <child
+      link="zlink32" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.82"
+      effort="0"
+      velocity="0" />
+    <mimic joint="zjoint31" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="zlink33">
+    <inertial>
+      <origin
+        xyz="-0.0013923 0.0086147 5.3876E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0042829" />
+      <inertia
+        ixx="2.5046E-07"
+        ixy="3.2322E-08"
+        ixz="-6.8879E-10"
+        iyy="1.3264E-07"
+        iyz="-7.274E-10"
+        izz="2.0641E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink33.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink33.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="zjoint33"
+    type="revolute">
+    <origin
+      xyz="-0.029996 -0.0011059 0"
+      rpy="0 0 1.5708" />
+    <parent
+      link="zlink32" />
+    <child
+      link="zlink33" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.81"
+      effort="0"
+      velocity="0" />
+    <mimic joint="zjoint32" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="zlink34">
+    <inertial>
+      <origin
+        xyz="-0.00015393 -0.0026511 -0.003753"
+        rpy="0 0 0" />
+      <mass
+        value="0.0048745" />
+      <inertia
+        ixx="1.4686E-07"
+        ixy="-1.8254E-10"
+        ixz="6.4349E-10"
+        iyy="1.7236E-07"
+        iyz="-2.6925E-08"
+        izz="8.0382E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink34.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/zlink34.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="zjoint34"
+    type="revolute">
+    <origin
+      xyz="0.00014276 0.017578 0"
+      rpy="-1.5708 1.5687 -0.052602" />
+    <parent
+      link="zlink33" />
+    <child
+      link="zlink34" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wlink41">
+    <inertial>
+      <origin
+        xyz="-0.0026149 0.015711 7.1115E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.010009" />
+      <inertia
+        ixx="1.7185E-06"
+        ixy="1.9238E-07"
+        ixz="4.4295E-11"
+        iyy="6.78E-07"
+        iyz="7.4426E-11"
+        izz="1.5882E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink41.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink41.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wjoint41"
+    type="revolute">
+    <origin
+      xyz="-0.006997 0.0098789 0.11458"
+      rpy="1.5327 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wlink41" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wlink42">
+    <inertial>
+      <origin
+        xyz="-0.0014976 0.011656 7.6297E-07"
+        rpy="0 0 0" />
+      <mass
+        value="0.0068868" />
+      <inertia
+        ixx="5.0303E-07"
+        ixy="2.1814E-08"
+        ixz="1.2734E-11"
+        iyy="3.3368E-07"
+        iyz="2.8166E-11"
+        izz="4.7032E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink42.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink42.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wjoint42"
+    type="revolute">
+    <origin
+      xyz="-0.002 0.035 0"
+      rpy="0 0 0" />
+    <parent
+      link="wlink41" />
+    <child
+      link="wlink42" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.82"
+      effort="0"
+      velocity="0" />
+    <mimic joint="wjoint41" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="wlinkt43">
+    <inertial>
+      <origin
+        xyz="-0.0011498 0.0086503 5.3949E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0042829" />
+      <inertia
+        ixx="2.5219E-07"
+        ixy="2.8965E-08"
+        ixz="-7.1096E-10"
+        iyy="1.3092E-07"
+        iyz="-7.0485E-10"
+        izz="2.0642E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlinkt43.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlinkt43.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wjoint43"
+    type="revolute">
+    <origin
+      xyz="-0.0016339 0.024967 0"
+      rpy="0 0 0" />
+    <parent
+      link="wlink42" />
+    <child
+      link="wlinkt43" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.81"
+      effort="0"
+      velocity="0" />
+    <mimic joint="wjoint41" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="wlink44">
+    <inertial>
+      <origin
+        xyz="-0.0015175 -0.0028335 -0.0012908"
+        rpy="0 0 0" />
+      <mass
+        value="0.0048745" />
+      <inertia
+        ixx="1.5142E-07"
+        ixy="9.7804E-09"
+        ixz="-1.0984E-08"
+        iyy="1.6779E-07"
+        iyz="-2.4591E-08"
+        izz="8.0382E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink44.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/wlink44.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wjoint44"
+    type="revolute">
+    <origin
+      xyz="-0.00011983 0.015157 0"
+      rpy="1.5708 1.1287 3.0609" />
+    <parent
+      link="wlinkt43" />
+    <child
+      link="wlink44" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="xlink51">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="1e-06" />
+      <inertia
+        ixx="1e-08"
+        ixy="0"
+        ixz="0"
+        iyy="1e-08"
+        iyz="0"
+        izz="1e-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink51.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink51.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="xjoint51"
+    type="revolute">
+    <origin
+      xyz="-0.006997 0.029874 0.11265"
+      rpy="1.4788 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="xlink51" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.57"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="xlink52">
+    <inertial>
+      <origin
+        xyz="-0.0021759 0.009657 -1.2368E-06"
+        rpy="0 0 0" />
+      <mass
+        value="0.0056949" />
+      <inertia
+        ixx="3.1935E-07"
+        ixy="1.6314E-08"
+        ixz="-2.0571E-11"
+        iyy="2.7546E-07"
+        iyz="-6.0399E-11"
+        izz="2.9611E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink52.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink52.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="xjoint52"
+    type="revolute">
+    <origin
+      xyz="-0.002 0.03 -1.5204E-05"
+      rpy="0 0 0" />
+    <parent
+      link="xlink51" />
+    <child
+      link="xlink52" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="1.82"
+      effort="0"
+      velocity="0" />
+    <mimic joint="xjoint51" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="xlink53">
+    <inertial>
+      <origin
+        xyz="-0.0027638 0.0082772 5.386E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.0042829" />
+      <inertia
+        ixx="2.371E-07"
+        ixy="4.9398E-08"
+        ixz="-5.6417E-10"
+        iyy="1.46E-07"
+        iyz="-8.2744E-10"
+        izz="2.0641E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink53.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink53.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="xjoint53"
+    type="revolute">
+    <origin
+      xyz="-0.0031282 0.019779 0"
+      rpy="0 0 0" />
+    <parent
+      link="xlink52" />
+    <child
+      link="xlink53" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0.81"
+      effort="0"
+      velocity="0" />
+    <mimic joint="xjoint51" multiplier="1.0" offset="0.0"/>
+  </joint>
+  <link
+    name="xlink54">
+    <inertial>
+      <origin
+        xyz="-0.00013757 -0.0021377 -0.00059984"
+        rpy="0 0 0" />
+      <mass
+        value="0.0048744" />
+      <inertia
+        ixx="1.4686E-07"
+        ixy="-3.8627E-10"
+        ixz="8.6376E-10"
+        iyy="1.7236E-07"
+        iyz="-2.6916E-08"
+        izz="8.0382E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink54.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.90196 0.78824 0.97647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="../model/meshes/left/xlink54.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="xjoint54"
+    type="revolute">
+    <origin
+      xyz="-0.0018391 0.014292 0"
+      rpy="-1.5708 1.5607 0.10943" />
+    <parent
+      link="xlink53" />
+    <child
+      link="xlink54" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+
+
+<transmission name="trans_mjoint11">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="mjoint11">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_mjoint11">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_mjoint12">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="mjoint12">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_mjoint12">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_mjoint13">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="mjoint13">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_mjoint13">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_mjoint14">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="mjoint14">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_mjoint14">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_mjoint15">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="mjoint15">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_mjoint15">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_sjoint21">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sjoint21">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_sjoint21">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_sjoint22">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sjoint22">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_sjoint22">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_sjoint23">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sjoint23">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_sjoint23">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_sjoint24">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="sjoint24">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_sjoint24">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_zjoint31">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="zjoint31">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_zjoint31">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_zjoint32">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="zjoint32">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_zjoint32">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_zjoint33">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="zjoint33">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_zjoint33">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_zjoint34">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="zjoint34">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_zjoint34">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_wjoint41">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="wjoint41">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_wjoint41">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_wjoint42">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="wjoint42">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_wjoint42">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_wjoint43">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="wjoint43">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_wjoint43">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_wjoint44">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="wjoint44">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_wjoint44">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_xjoint51">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="xjoint51">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_xjoint51">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_xjoint52">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="xjoint52">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_xjoint52">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_xjoint53">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="xjoint53">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_xjoint53">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+  <transmission name="trans_xjoint54">
+    <type>transmission_interface/SimpleTransmission</type>
+    <joint name="xjoint54">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+    </joint>
+    <actuator name="actuator_xjoint54">
+      <hardwareInterface>EffortJointInterface</hardwareInterface>
+      <mechanicalReduction>1</mechanicalReduction>
+    </actuator>
+  </transmission>
+ 
+
+
+
+</robot>

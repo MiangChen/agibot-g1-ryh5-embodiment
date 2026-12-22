@@ -1,0 +1,212 @@
+<mujoco model="0615R">
+  <compiler meshdir="../model/meshes/right" angle="radian"/>
+
+  <default>
+    <joint damping="0.5" frictionloss="0.1"/>
+    <position ctrllimited="true" kp="200"/>
+    <geom contype="1" conaffinity="1" friction="0.8 0.1 0.1" solimp="0.9 0.95 0.001" solref="0.02 1"/>
+  </default>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="mlink11" file="mlink11.STL"/>
+    <mesh name="mlink12" file="mlink12.STL"/>
+    <mesh name="mlink13" file="mlink13.STL"/>
+    <mesh name="mlink14" file="mlink14.STL"/>
+    <mesh name="slink21" file="slink21.STL"/>
+    <mesh name="slink22" file="slink22.STL"/>
+    <mesh name="slink23" file="slink23.STL"/>
+    <mesh name="slink24" file="slink24.STL"/>
+    <mesh name="zlink31" file="zlink31.STL"/>
+    <mesh name="zlink32" file="zlink32.STL"/>
+    <mesh name="zlink33" file="zlink33.STL"/>
+    <mesh name="zlink34" file="zlink34.STL"/>
+    <mesh name="wlink41" file="wlink41.STL"/>
+    <mesh name="wlink42" file="wlink42.STL"/>
+    <mesh name="wlink43" file="wlink43.STL"/>
+    <mesh name="wlink44" file="wlink44.STL"/>
+    <mesh name="xlink51" file="xlink51.STL"/>
+    <mesh name="xlink52" file="xlink52.STL"/>
+    <mesh name="xlink53" file="xlink53.STL"/>
+    <mesh name="xlink54" file="xlink54.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom type="mesh" rgba="0.898039 0.917647 0.929412 1" mesh="base_link"/>
+    <body name="mlink11" pos="0.01345 0.022 0.0377" quat="0.707105 0 0 0.707108">
+      <inertial pos="0.005794 -0.00053048 0.0088241" quat="0.35647 0.646897 0.590492 0.325227" mass="0.010539" diaginertia="1.08023e-06 1.0478e-06 7.18826e-07"/>
+      <joint name="mjoint11" pos="0 0 0" axis="0 0 -1" range="0 2.27"/>
+      <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="mlink11"/>
+      <body name="mlink12" pos="0.010456 -0.00095682 0.011" quat="0.70637 0.706372 -0.0322513 -0.0322512">
+        <inertial pos="0.018484 0.0069151 -3.5947e-07" quat="0.398743 0.398813 0.583916 0.583947" mass="0.017882" diaginertia="3.96941e-06 3.6781e-06 1.41169e-06"/>
+        <joint name="mjoint12" pos="0 0 0" axis="0 0 1" range="0 0.785"/>
+        <geom type="mesh" rgba="0.90196 0.78824 0.97647 1" mesh="mlink12"/>
+        <body name="mlink13" pos="0.038195 0.017497 0">
+          <inertial pos="0.010277 0.012728 7.54e-06" quat="0.687795 0.688299 -0.162688 -0.163444" mass="0.0081777" diaginertia="1.85894e-06 1.7346e-06 3.77199e-07"/>
+          <joint name="mjoint13" pos="0 0 0" axis="0 0 1" range="0 0.913"/>
+          <geom type="mesh" rgba="0.89804 0.91765 0.92941 1" mesh="mlink13"/>
+          <body name="mlink14" pos="0.013938 0.04121 -0.00030333" quat="0.70637 -0.706372 0.0322512 0.0322513">
+            <inertial pos="-0.0042802 0.00016017 -0.012518" quat="0.983814 0.00756437 0.172668 -0.0473072" mass="0.0045324" diaginertia="5.59693e-07 4.82634e-07 1.18974e-07"/>
+            <joint name="mjoint14" pos="0 0 0" axis="0 0 1"/>
+            <geom type="mesh" rgba="0.3098 0.3098 0.3098 1" mesh="mlink14"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="slink21" pos="-0.006997 0.029966 0.11429" quat="0.474045 -0.524673 -0.524671 -0.474047">
+      <inertial pos="0.005794 -0.00053048 0.0088241" quat="0.542353 0.542159 0.453904 0.453749" mass="0.0100088" diaginertia="1.75295e-06 1.58818e-06 6.43574e-07"/>
+      <joint name="sjoint21" pos="0 0 0" axis="0 0 1" range="0 1.57"/>
+      <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="slink21"/>
+      <body name="slink22" pos="0.035 -0.002 0">
+        <inertial pos="0.0116559 -0.00149762 -7.39556e-07" quat="0.530665 0.530345 0.467586 0.467432" mass="0.00688677" diaginertia="5.05791e-07 4.70318e-07 3.30919e-07"/>
+        <joint name="sjoint22" pos="0 0 0" axis="0 0 1" range="0 1.82"/>
+        <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="slink22"/>
+        <body name="slink23" pos="0.024967 -0.0016339 0">
+          <inertial pos="0.00865042 -0.00114985 -5.38334e-05" quat="0.547107 0.557841 0.438243 0.444332" mass="0.00428285" diaginertia="2.58759e-07 2.06403e-07 1.24353e-07"/>
+          <joint name="sjoint23" pos="0 0 0" axis="0 0 1" range="0 0.81"/>
+          <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="slink23"/>
+          <body name="slink24" pos="0.016939 0.0030036 0" quat="0.029786 -0.741065 -0.0268831 -0.670234">
+            <inertial pos="-0.000496492 -0.000236566 -0.00328579" quat="0.695022 -0.0597026 0.126189 0.705305" mass="0.00487446" diaginertia="1.79664e-07 1.46856e-07 7.30743e-08"/>
+            <joint name="sjoint24" pos="0 0 0" axis="0 0 1"/>
+            <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="slink24"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="zlink31" pos="-0.006997 0.0099064 0.11514" quat="0.490181 -0.50963 -0.509628 -0.490183">
+      <inertial pos="0.005794 -0.00053048 0.0088241" quat="0.546556 0.546315 0.448916 0.448654" mass="0.0115088" diaginertia="2.42544e-06 2.26529e-06 7.47008e-07"/>
+      <joint name="zjoint31" pos="0 0 0" axis="0 0 1" range="0 1.57"/>
+      <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="zlink31"/>
+      <body name="zlink32" pos="0.039841 -0.0040907 0">
+        <inertial pos="0.0140706 -0.00126197 -5.95367e-07" quat="0.51639 0.516279 0.483144 0.483083" mass="0.00794011" diaginertia="7.77794e-07 7.44515e-07 4.09473e-07"/>
+        <joint name="zjoint32" pos="0 0 0" axis="0 0 1" range="0 1.82"/>
+        <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="zlink32"/>
+        <body name="zlink33" pos="0.029996 -0.0011059 0">
+          <inertial pos="0.00861465 -0.00139222 -5.39746e-05" quat="0.553295 0.563939 0.430352 0.436616" mass="0.00428295" diaginertia="2.58764e-07 2.06404e-07 1.24357e-07"/>
+          <joint name="zjoint33" pos="0 0 0" axis="0 0 1" range="0 0.81"/>
+          <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="zlink33"/>
+          <body name="zlink34" pos="0.016905 0.0030713 0" quat="0.0193331 -0.706881 -0.0178513 -0.706842">
+            <inertial pos="-0.000163632 0.000309322 -0.00323513" quat="0.698289 -0.0954094 0.0913247 0.703527" mass="0.00487459" diaginertia="1.79672e-07 1.46863e-07 7.30765e-08"/>
+            <joint name="zjoint34" pos="0 0 0" axis="0 0 1"/>
+            <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="zlink34"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="wlink41" pos="-0.006997 -0.009909 0.11458" quat="0.509432 -0.490387 0.490385 0.509434">
+      <inertial pos="0.005794 -0.00053048 0.0088241" quat="0.542159 0.542353 0.453747 0.453906" mass="0.0100089" diaginertia="1.75295e-06 1.58819e-06 6.43577e-07"/>
+      <joint name="wjoint41" pos="0 0 0" axis="0 0 1" range="0 1.57"/>
+      <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="wlink41"/>
+      <body name="wlink42" pos="-0.035 0.002 0">
+        <inertial pos="-0.0116559 0.00149761 -7.48035e-07" quat="0.530346 0.530663 0.467432 0.467587" mass="0.00688676" diaginertia="5.05791e-07 4.70318e-07 3.30919e-07"/>
+        <joint name="wjoint42" pos="0 0 0" axis="0 0 1" range="0 1.82"/>
+        <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="wlink42"/>
+        <body name="wlink43" pos="-0.024967 0.0016339 0">
+          <inertial pos="-0.00865037 0.00114978 -5.39748e-05" quat="0.557843 0.547108 0.444334 0.438237" mass="0.00428296" diaginertia="2.58764e-07 2.06404e-07 1.24357e-07"/>
+          <joint name="wjoint43" pos="0 0 0" axis="0 0 1" range="0 0.81"/>
+          <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="wlink43"/>
+          <body name="wlink44" pos="-0.017056 -0.0020136 0" quat="0.695593 0.182739 -0.683087 -0.127079">
+            <inertial pos="0.000380634 -0.00118819 -0.00335502" quat="0.526205 -0.113178 0.0680756 0.840038" mass="0.00487455" diaginertia="1.7967e-07 1.46862e-07 7.30751e-08"/>
+            <joint name="wjoint44" pos="0 0 0" axis="0 0 1"/>
+            <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="wlink44"/>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="xlink51" pos="-0.006997 -0.029904 0.11265" quat="0.522461 -0.476481 0.476479 0.522463">
+      <inertial pos="0.005794 -0.00053048 0.0088241" mass="1e-06" diaginertia="1e-08 1e-08 1e-08"/>
+      <joint name="xjoint51" pos="0 0 0" axis="0 0 1" range="0 1.57"/>
+      <geom type="mesh" rgba="1 1 1 1" mesh="xlink51"/>
+      <body name="xlink52" pos="-0.03 0.002 1.5203e-05">
+        <inertial pos="-0.00965697 0.00217587 1.18581e-06" quat="0.574028 0.572363 0.414008 0.414113" mass="0.00569495" diaginertia="3.24751e-07 2.96112e-07 2.70061e-07"/>
+        <joint name="xjoint52" pos="0 0 0" axis="0 0 1" range="0 1.82"/>
+        <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="xlink52"/>
+        <body name="xlink53" pos="-0.019779 0.0031282 0" quat="0.707105 0 0 0.707108">
+          <inertial pos="0.00276378 0.00827725 -5.38718e-05" quat="0.693137 0.690984 -0.138888 -0.151038" mass="0.00428289" diaginertia="2.58758e-07 2.06398e-07 1.24354e-07"/>
+          <joint name="xjoint53" pos="0 0 0" axis="0 0 1" range="0 0.81"/>
+          <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="xlink53"/>
+          <body name="xlink54" pos="0.0009769 0.017374 0" quat="0.474559 -0.528972 -0.469243 -0.524207">
+            <inertial pos="-0.00017355 -0.00094094 -0.00356921" quat="0.701125 -0.0950489 0.0916921 0.700701" mass="0.0048744" diaginertia="1.79667e-07 1.4686e-07 7.30743e-08"/>
+            <joint name="xjoint54" pos="0 0 0" axis="0 0 1"/>
+            <geom type="mesh" rgba="0.901961 0.788235 0.976471 1" mesh="xlink54"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+<tendon>
+    <fixed name="tendon_actuator_mjoint13" limited="true" range="0 1">
+      <joint joint="mjoint13" coef="1"/>
+      <joint joint="mjoint14" coef="-1"/>
+    </fixed>
+    <fixed name="tendon_actuator_mjoint13_reverse" limited="true" range="0 1">
+      <joint joint="mjoint13" coef="-1"/>
+      <joint joint="mjoint14" coef="1"/>
+    </fixed>
+
+    <fixed name="tendon_actuator_sjoint23" limited="true" range="0 1">
+      <joint joint="sjoint23" coef="1"/>
+      <joint joint="sjoint24" coef="-1"/>
+    </fixed>
+    <fixed name="tendon_actuator_sjoint23_reverse" limited="true" range="0 1">
+      <joint joint="sjoint23" coef="-1"/>
+      <joint joint="sjoint24" coef="1"/>
+    </fixed>
+
+    <fixed name="tendon_actuator_zjoint33" limited="true" range="0 1">
+      <joint joint="zjoint33" coef="1"/>
+      <joint joint="zjoint34" coef="-1"/>
+    </fixed>
+    <fixed name="tendon_actuator_zjoint33_reverse" limited="true" range="0 1">
+      <joint joint="zjoint33" coef="-1"/>
+      <joint joint="zjoint34" coef="1"/>
+    </fixed>
+
+    <fixed name="tendon_actuator_wjoint43" limited="true" range="0 1">
+      <joint joint="wjoint43" coef="1"/>
+      <joint joint="wjoint44" coef="-1"/>
+    </fixed>
+    <fixed name="tendon_actuator_wjoint43_reverse" limited="true" range="0 1">
+      <joint joint="wjoint43" coef="-1"/>
+      <joint joint="wjoint44" coef="1"/>
+    </fixed>
+
+    <fixed name="tendon_actuator_xjoint53" limited="true" range="0 1">
+      <joint joint="xjoint53" coef="1"/>
+      <joint joint="xjoint54" coef="-1"/>
+    </fixed>
+    <fixed name="tendon_actuator_xjoint53_reverse" limited="true" range="0 1">
+      <joint joint="xjoint53" coef="-1"/>
+      <joint joint="xjoint54" coef="1"/>
+    </fixed>
+  </tendon>
+
+
+  <actuator>
+    <position joint="mjoint11" ctrlrange="0 2.27"/>
+    <position joint="mjoint12" ctrlrange="0 0.785"/>
+    <position joint="mjoint13" ctrlrange="-0.349 0.349"/>
+    <!-- <position joint="fz1615" ctrlrange="0 1.1631"/> -->
+    <position joint="sjoint21" ctrlrange="0 0.349"/>
+    <position joint="sjoint22" ctrlrange="0 1.557"/>
+    <position joint="sjoint23" ctrlrange="0 1.406"/>
+    <!-- <position joint="fz1624" ctrlrange="0 1.169"/> -->
+    <position joint="zjoint31" ctrlrange="0 0.349"/>
+    <position joint="zjoint32" ctrlrange="0 1.557"/>
+    <position joint="zjoint33" ctrlrange="0 1.391"/>
+    <!-- <position joint="fz1634" ctrlrange="0 1.18"/> -->
+    <position joint="wjoint41" ctrlrange="0 0.349"/>
+    <position joint="wjoint42" ctrlrange="0 1.557"/>
+    <position joint="wjoint43" ctrlrange="0 1.406"/>
+    <!-- <position joint="fz1644" ctrlrange="0 1.169"/> -->
+    <position joint="xjoint51" ctrlrange="0 0.349"/>
+    <position joint="xjoint52" ctrlrange="0 1.557"/>
+    <position joint="xjoint53" ctrlrange="0 1.447"/>
+    <!-- <position joint="fz1654" ctrlrange="0 1.185"/> -->
+  </actuator>
+
+
+
+
+</mujoco>

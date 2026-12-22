@@ -1,0 +1,1149 @@
+{
+  "joints": {
+    "body_link1": {
+      "name": "idx01_body_joint1",
+      "parent": "base_link",
+      "child": "body_link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.6485000252723694
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "PhysicsPrismaticJoint",
+      "axis": "Z",
+      "lowerLimit": 0.0,
+      "upperLimit": 0.550000011920929,
+      "JointEquivalentInertia": 8.738624572753906,
+      "drive": {
+        "drive:linear:physics:damping": "1000.0",
+        "drive:linear:physics:maxForce": "inf",
+        "drive:linear:physics:stiffness": "10000.0",
+        "drive:linear:physics:targetPosition": "0.0",
+        "drive:linear:physics:type": "force",
+        "physxJoint:maxJointVelocity": "0.10000000149011612"
+      }
+    },
+    "body_link2": {
+      "name": "idx02_body_joint2",
+      "parent": "body_link1",
+      "child": "body_link2",
+      "xyz": [
+        0.13099999725818634,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": 0.0,
+      "upperLimit": 90.0,
+      "JointEquivalentInertia": 3.6569266319274902,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "100.0",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "28.64788818359375"
+      }
+    },
+    "arm_base_link": {
+      "name": "idx10_arm_base_joint",
+      "parent": "body_link2",
+      "child": "arm_base_link",
+      "xyz": [
+        0.0,
+        -0.3050000071525574,
+        0.0
+      ],
+      "xyzw": [
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsFixedJoint",
+      "axis": null,
+      "lowerLimit": null,
+      "upperLimit": null,
+      "JointEquivalentInertia": 3.0924110412597656,
+      "drive": {}
+    },
+    "arm_l_base_link": {
+      "name": "idx11_arm_l_base_joint",
+      "parent": "arm_base_link",
+      "child": "arm_l_base_link",
+      "xyz": [
+        0.0,
+        0.02500000037252903,
+        0.0
+      ],
+      "xyzw": [
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsFixedJoint",
+      "axis": null,
+      "lowerLimit": null,
+      "upperLimit": null,
+      "JointEquivalentInertia": 1.4586992263793945,
+      "drive": {}
+    },
+    "arm_l_link1": {
+      "name": "idx21_arm_l_joint1",
+      "parent": "arm_l_base_link",
+      "child": "arm_l_link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.1859000027179718
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 1.3824719190597534,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_link2": {
+      "name": "idx22_arm_l_joint2",
+      "parent": "arm_l_link1",
+      "child": "arm_l_link2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        -0.5,
+        -0.5,
+        0.5,
+        0.5
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.771648108959198,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_link3": {
+      "name": "idx23_arm_l_joint3",
+      "parent": "arm_l_link2",
+      "child": "arm_l_link3",
+      "xyz": [
+        0.0,
+        -0.3050000071525574,
+        0.0
+      ],
+      "xyzw": [
+        -0.49999997019767495,
+        -0.5000000298023233,
+        0.49999997019767495,
+        -0.5000000298023233
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.7587546706199646,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_link4": {
+      "name": "idx24_arm_l_joint4",
+      "parent": "arm_l_link3",
+      "child": "arm_l_link4",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        3.090862019268387e-08,
+        -0.7071067811865469,
+        0.7071067811865469,
+        -3.090862019268387e-08
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.20978659391403198,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_link5": {
+      "name": "idx25_arm_l_joint5",
+      "parent": "arm_l_link4",
+      "child": "arm_l_link5",
+      "xyz": [
+        0.0,
+        -0.19750000536441803,
+        0.0
+      ],
+      "xyzw": [
+        3.090862019268387e-08,
+        0.7071067811865469,
+        -0.7071067811865469,
+        -3.090862019268387e-08
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.20773212611675262,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_link6": {
+      "name": "idx26_arm_l_joint6",
+      "parent": "arm_l_link5",
+      "child": "arm_l_link6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.056426793336868286,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_l_end_link": {
+      "name": "idx27_arm_l_joint7",
+      "parent": "arm_l_link6",
+      "child": "arm_l_end_link",
+      "xyz": [
+        0.0,
+        -0.18050000071525574,
+        0.0
+      ],
+      "xyzw": [
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.05304090306162834,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "1000000.0"
+      }
+    },
+    "arm_r_base_link": {
+      "name": "idx12_arm_r_base_joint",
+      "parent": "arm_base_link",
+      "child": "arm_r_base_link",
+      "xyz": [
+        0.0,
+        -0.02500000037252903,
+        0.0
+      ],
+      "xyzw": [
+        3.090862019268387e-08,
+        -0.7071067811865469,
+        0.7071067811865469,
+        -3.090862019268387e-08
+      ],
+      "type": "PhysicsFixedJoint",
+      "axis": null,
+      "lowerLimit": null,
+      "upperLimit": null,
+      "JointEquivalentInertia": 1.4610377550125122,
+      "drive": {}
+    },
+    "arm_r_link1": {
+      "name": "idx61_arm_r_joint1",
+      "parent": "arm_r_base_link",
+      "child": "arm_r_link1",
+      "xyz": [
+        0.0,
+        0.0,
+        0.18799999356269836
+      ],
+      "xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 1.382797122001648,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_link2": {
+      "name": "idx62_arm_r_joint2",
+      "parent": "arm_r_link1",
+      "child": "arm_r_link2",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        -0.5,
+        0.5,
+        -0.5,
+        0.5
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.7705578207969666,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_link3": {
+      "name": "idx63_arm_r_joint3",
+      "parent": "arm_r_link2",
+      "child": "arm_r_link3",
+      "xyz": [
+        0.0,
+        -0.3050000071525574,
+        0.0
+      ],
+      "xyzw": [
+        0.5000000298023233,
+        -0.49999997019767495,
+        0.5000000298023233,
+        0.49999997019767495
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.7728314995765686,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_link4": {
+      "name": "idx64_arm_r_joint4",
+      "parent": "arm_r_link3",
+      "child": "arm_r_link4",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        3.090862019268387e-08,
+        -0.7071067811865469,
+        0.7071067811865469,
+        -3.090862019268387e-08
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.21102645993232727,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_link5": {
+      "name": "idx65_arm_r_joint5",
+      "parent": "arm_r_link4",
+      "child": "arm_r_link5",
+      "xyz": [
+        0.0,
+        -0.19750000536441803,
+        0.0
+      ],
+      "xyzw": [
+        3.090862019268387e-08,
+        0.7071067811865469,
+        -0.7071067811865469,
+        -3.090862019268387e-08
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.20915567874908447,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_link6": {
+      "name": "idx66_arm_r_joint6",
+      "parent": "arm_r_link5",
+      "child": "arm_r_link6",
+      "xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "xyzw": [
+        -0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.05652885138988495,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    },
+    "arm_r_end_link": {
+      "name": "idx67_arm_r_joint7",
+      "parent": "arm_r_link6",
+      "child": "arm_r_end_link",
+      "xyz": [
+        0.0,
+        -0.18050000071525574,
+        0.0
+      ],
+      "xyzw": [
+        0.7071067811865475,
+        0.0,
+        0.0,
+        0.7071067811865475
+      ],
+      "type": "PhysicsRevoluteJoint",
+      "axis": "Z",
+      "lowerLimit": -180.0,
+      "upperLimit": 180.0,
+      "JointEquivalentInertia": 0.05312671884894371,
+      "drive": {
+        "drive:angular:physics:damping": "1000.0",
+        "drive:angular:physics:maxForce": "inf",
+        "drive:angular:physics:stiffness": "10000.0",
+        "drive:angular:physics:targetPosition": "0.0",
+        "drive:angular:physics:type": "force",
+        "physxJoint:maxJointVelocity": "100000000.0"
+      }
+    }
+  },
+  "links": {
+    "body_link1": {
+      "centerOfMass": [
+        0.03383515402674675,
+        -0.002480440540239215,
+        0.0008384311222471297
+      ],
+      "mass": 3.262754440307617,
+      "diagonalInertia": [
+        0.012830311432480812,
+        0.006104086991399527,
+        0.011172006838023663
+      ],
+      "principalAxes": [
+        0.0007928939326826515,
+        -0.0041652750347028625,
+        0.0006115849846430134,
+        0.9999908238413509
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "body_link1_visual_0.stl",
+          "material": "/G1/Looks/Black_002",
+          "source": "/G1/body_link1/visuals/body_link1/body_link1",
+          "primitive": "Mesh"
+        }
+      ]
+    },
+    "body_link2": {
+      "centerOfMass": [
+        0.1937335580587387,
+        -0.00048418017104268074,
+        -0.0012401142157614231
+      ],
+      "mass": 7.531991958618164,
+      "diagonalInertia": [
+        0.016499249264597893,
+        0.04455872252583504,
+        0.040236469358205795
+      ],
+      "principalAxes": [
+        -0.026144938277901323,
+        0.02183451512048078,
+        -0.004503134271518555,
+        0.9994095346421461
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "body_link2_visual_0.stl",
+          "material": null,
+          "source": "/G1/body_link2/visuals/body_link2/body_link2",
+          "primitive": "Mesh"
+        }
+      ]
+    },
+    "arm_base_link": {
+      "centerOfMass": null,
+      "mass": 0.0,
+      "diagonalInertia": [
+        9.999999747378752e-05,
+        9.999999747378752e-05,
+        9.999999747378752e-05
+      ],
+      "principalAxes": null,
+      "geometry": []
+    },
+    "arm_l_base_link": {
+      "centerOfMass": [
+        -0.0002064099971903488,
+        0.0005748799885623157,
+        0.03229599818587303
+      ],
+      "mass": 0.37595000863075256,
+      "diagonalInertia": [
+        0.00024378724629059434,
+        0.00023933906049933285,
+        0.00032256366102956235
+      ],
+      "principalAxes": [
+        -0.0423126028736225,
+        -0.00751179958814729,
+        0.171466676070144,
+        0.984252201167192
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_base_link_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_base_link/visuals/arm_l_base_link/mesh",
+          "primitive": "Mesh"
+        }
+      ]
+    },
+    "arm_l_link1": {
+      "centerOfMass": [
+        -0.0012654999736696482,
+        -0.0004377799923531711,
+        -0.01838799938559532
+      ],
+      "mass": 0.4936000108718872,
+      "diagonalInertia": [
+        0.000754510285332799,
+        0.0006570893456228077,
+        0.00031839043367654085
+      ],
+      "principalAxes": [
+        0.001417236554560581,
+        -0.007045637414000849,
+        0.03455160733519975,
+        0.9993770744141236
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link1_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link1/visuals/arm_l_link1/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link1_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link1/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_link2": {
+      "centerOfMass": [
+        5.3037001634947956e-05,
+        -0.07825800031423569,
+        0.004708399996161461
+      ],
+      "mass": 0.4624499976634979,
+      "diagonalInertia": [
+        0.0006569983088411391,
+        0.00043242983520030975,
+        0.0007280618301592767
+      ],
+      "principalAxes": [
+        0.042780485154852436,
+        -0.025953620366255047,
+        -0.0009864530633170005,
+        0.9987468481002348
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link2_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link2/visuals/arm_l_link2/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link2_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link2/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_link3": {
+      "centerOfMass": [
+        -0.0012031999649479985,
+        0.0008713999995961785,
+        -0.055264998227357864
+      ],
+      "mass": 0.5002599954605103,
+      "diagonalInertia": [
+        0.0013017132878303528,
+        0.0014276386937126517,
+        0.0003351182967890054
+      ],
+      "principalAxes": [
+        0.011231729165774015,
+        -0.00718207572724579,
+        -0.01381354147035357,
+        0.9998157090785489
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link3_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link3/visuals/arm_l_link3/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link3_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link3/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_link4": {
+      "centerOfMass": [
+        3.703499896801077e-05,
+        -0.06247999891638756,
+        0.0025377001147717237
+      ],
+      "mass": 0.27472999691963196,
+      "diagonalInertia": [
+        0.0002928419562522322,
+        0.00018851805361919105,
+        0.0003123900096397847
+      ],
+      "principalAxes": [
+        0.004463100898910408,
+        0.0014784590183669058,
+        0.0022433756852622334,
+        0.9999864309853568
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link4_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link4/visuals/arm_l_link4/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link4_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link4/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_link5": {
+      "centerOfMass": [
+        -7.940399768813222e-07,
+        -0.0002309400006197393,
+        -0.024142999202013016
+      ],
+      "mass": 0.2513900101184845,
+      "diagonalInertia": [
+        0.00023516001238022,
+        0.0002890057221520692,
+        0.00012976425932720304
+      ],
+      "principalAxes": [
+        -0.03815020478857035,
+        9.643549497405018e-05,
+        -5.5696593991479885e-06,
+        0.9992720112880998
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link5_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link5/visuals/arm_l_link5/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link5_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link5/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_link6": {
+      "centerOfMass": [
+        1.769000050444447e-06,
+        -0.08669199794530869,
+        0.0025571000296622515
+      ],
+      "mass": 0.2663399875164032,
+      "diagonalInertia": [
+        0.000314339209580794,
+        0.00014237088907975703,
+        0.00032676992123015225
+      ],
+      "principalAxes": [
+        0.05555012758392859,
+        0.004009960369985447,
+        0.00024699173324828154,
+        0.998447816632559
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_link6_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_link6/visuals/arm_l_link6/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_link6_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_link6/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_l_end_link": {
+      "centerOfMass": [
+        -7.511299918405712e-05,
+        -0.00024520998704247177,
+        -0.016705000773072243
+      ],
+      "mass": 0.06157999858260155,
+      "diagonalInertia": [
+        1.8412194549455307e-05,
+        1.8173566786572337e-05,
+        2.8548238333314657e-05
+      ],
+      "principalAxes": [
+        -0.005457109567497963,
+        0.00026337469641074946,
+        0.07398832312569811,
+        0.997244141938164
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_l_end_link_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_l_end_link/visuals/arm_l_link7/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_l_end_link_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_l_end_link/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_base_link": {
+      "centerOfMass": [
+        0.0002064099971903488,
+        -0.0005748799885623157,
+        0.03439600020647049
+      ],
+      "mass": 0.37595000863075256,
+      "diagonalInertia": [
+        0.00024378724629059434,
+        0.00023933906049933285,
+        0.00032256366102956235
+      ],
+      "principalAxes": [
+        0.0423126028736225,
+        0.00751179958814729,
+        0.171466676070144,
+        0.984252201167192
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_base_link_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_base_link/visuals/arm_r_base_link/mesh",
+          "primitive": "Mesh"
+        }
+      ]
+    },
+    "arm_r_link1": {
+      "centerOfMass": [
+        0.0012678999919444323,
+        -0.00015809999604243785,
+        -0.018108999356627464
+      ],
+      "mass": 0.4936000108718872,
+      "diagonalInertia": [
+        0.0007540303049609065,
+        0.0006604416412301362,
+        0.000315518060233444
+      ],
+      "principalAxes": [
+        0.001722721435294916,
+        0.002107034915069622,
+        -0.012935105287169743,
+        0.9999126340265598
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link1_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link1/visuals/arm_r_link1/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link1_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link1/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_link2": {
+      "centerOfMass": [
+        -0.0004420700133778155,
+        -0.08229800313711166,
+        0.00019485999655444175
+      ],
+      "mass": 0.4166199862957001,
+      "diagonalInertia": [
+        0.0005459696985781193,
+        0.00039261000347323716,
+        0.0005803201929666102
+      ],
+      "principalAxes": [
+        0.05513218922877845,
+        0.027567903242750415,
+        0.0177710979893246,
+        0.997940198858576
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link2_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link2/visuals/arm_r_link2/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link2_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link2/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_link3": {
+      "centerOfMass": [
+        0.001055800006724894,
+        4.441599958227016e-05,
+        -0.05612799897789955
+      ],
+      "mass": 0.4941299855709076,
+      "diagonalInertia": [
+        0.0013406710932031274,
+        0.0014207918429747224,
+        0.000375087111024186
+      ],
+      "principalAxes": [
+        0.013679128724293263,
+        0.006827307691714537,
+        0.00664662413190642,
+        0.999861036191868
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link3_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link3/visuals/arm_r_link3/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link3_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link3/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_link4": {
+      "centerOfMass": [
+        2.421200042590499e-05,
+        -0.06247999891638756,
+        0.002535999985411763
+      ],
+      "mass": 0.27472999691963196,
+      "diagonalInertia": [
+        0.00029283188632689416,
+        0.00018850795459002256,
+        0.00031239024247042835
+      ],
+      "principalAxes": [
+        0.0045025068893660885,
+        0.001368887361909152,
+        0.002193458592979431,
+        0.9999865210684104
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link4_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link4/visuals/arm_r_link4/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link4_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link4/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_link5": {
+      "centerOfMass": [
+        2.622299916765769e-06,
+        -0.00023041000531520694,
+        -0.02414100058376789
+      ],
+      "mass": 0.2513900101184845,
+      "diagonalInertia": [
+        0.00023516001238022,
+        0.0002889960305765271,
+        0.0001297539856750518
+      ],
+      "principalAxes": [
+        -0.03815640370357149,
+        9.600590070557863e-05,
+        4.3605394472521285e-05,
+        0.99927177371216
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link5_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link5/visuals/arm_r_link5/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link5_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link5/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_link6": {
+      "centerOfMass": [
+        5.0382000154058915e-06,
+        -0.08669599890708923,
+        0.002555999904870987
+      ],
+      "mass": 0.2663399875164032,
+      "diagonalInertia": [
+        0.0003143391804769635,
+        0.00014237055438570678,
+        0.0003267602587584406
+      ],
+      "principalAxes": [
+        0.05555572336644527,
+        0.00400274757421422,
+        0.00025155741495808126,
+        0.9984475330892231
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_link6_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_link6/visuals/arm_r_link6/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_link6_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_link6/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    },
+    "arm_r_end_link": {
+      "centerOfMass": [
+        -7.513399759773165e-05,
+        -0.00024520998704247177,
+        -0.016705000773072243
+      ],
+      "mass": 0.06157999858260155,
+      "diagonalInertia": [
+        1.841220182541292e-05,
+        1.8173561329604127e-05,
+        2.8548241971293464e-05
+      ],
+      "principalAxes": [
+        -0.005456781544785589,
+        0.00026125211559089375,
+        0.0740346183565872,
+        0.9972407084386894
+      ],
+      "geometry": [
+        {
+          "role": "visual",
+          "file": "arm_r_end_link_visual_0.stl",
+          "material": "/G1/Looks/white_001",
+          "source": "/G1/arm_r_end_link/visuals/arm_r_link7/mesh",
+          "primitive": "Mesh"
+        },
+        {
+          "role": "collision",
+          "file": "arm_r_end_link_collision_1.stl",
+          "material": null,
+          "source": "/G1/arm_r_end_link/collisions/mesh_0/cylinder",
+          "primitive": "Cylinder"
+        }
+      ]
+    }
+  }
+}

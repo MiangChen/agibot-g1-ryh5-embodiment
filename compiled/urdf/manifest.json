@@ -1,0 +1,10 @@
+{
+  "urdf_file": "compiled/urdf/g1_ryh5.urdf",
+  "urdf_sha256": "adfb2b14925d6a56acb71517bc45c426c51403151a474a6e52c6808573bb6116",
+  "total_links": 81,
+  "total_joints": 80,
+  "actuated_joints": 48,
+  "actuated_hand_joints": 30,
+  "g1_stl_count": 21,
+  "ryh5_stl_count": 42
+}

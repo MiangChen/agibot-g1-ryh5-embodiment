@@ -1,0 +1,82 @@
+# Single Source of Truth (SSOT) for calibrated G1 + RY-H5 cameras (episode_12181).
+# Extrinsics convention:
+#   P_opencv = R_parent_to_opencv @ (P_parent - center_m)
+#   OpenCV: +X right, +Y down, +Z forward
+#   OpenGL/USD: +X right, +Y up, -Z forward => R_parent_to_usd = R_parent_to_opencv.T @ diag(1, -1, -1)
+#
+# In compiled OpenUSD, wrist cameras are parented inside the moving rigid body tree:
+#   /G1/body_link2/Head_Camera
+#   /G1/right_h5_base_link/right_palm/Right_Wrist_Camera
+#   /G1/left_h5_base_link/left_palm/Left_Wrist_Camera
+schema_version: "1.0"
+calibration_source: raw_sources/calibration_12181/g1_assembled/cameras.json
+
+cameras:
+  head:
+    source_key: head
+    camera_prim: Head_Camera
+    parent_frame: body_link2
+    usd_parent_path: /G1/body_link2
+    optical_frame: head_fit_optical
+    resolution: [1280, 800]
+    fovy_deg: 65.60706525053445
+    fovx_deg: 91.76387772998162
+    K:
+      - [620.5944682429787, 0.0, 640.0]
+      - [0.0, 620.5944682429787, 400.0]
+      - [0.0, 0.0, 1.0]
+    distortion_model: plumb_bob
+    distortion_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+    clipping_range_m: [0.01, 10.0]
+    center_m: [0.15774284112446457, -0.4897231193508965, -0.016121585862733205]
+    R_parent_to_opencv:
+      - [0.001126287742096654, 0.0004954085216459551, -0.9999992430228729]
+      - [-0.3999668174463811, 0.9165296203227723, 0.000003578863222618663]
+      - [0.9165289283038127, 0.3999665106498188, 0.0012304230463765402]
+    robot_time_minus_image_time_s: -0.06285752150870903
+
+  right_wrist:
+    source_key: right
+    camera_prim: Right_Wrist_Camera
+    parent_frame: right_palm
+    usd_parent_path: /G1/right_h5_base_link/right_palm
+    optical_frame: right_wrist_fit_optical
+    resolution: [848, 480]
+    fovy_deg: 59.02299711418064
+    fovx_deg: 90.0
+    K:
+      - [424.0, 0.0, 424.0]
+      - [0.0, 424.0, 240.0]
+      - [0.0, 0.0, 1.0]
+    distortion_model: plumb_bob
+    distortion_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+    clipping_range_m: [0.01, 10.0]
+    center_m: [0.09374503434039068, 0.08223680958209309, 0.023897325676724267]
+    R_parent_to_opencv:
+      - [0.25911374449894514, -0.904045434397185, 0.3399439953247302]
+      - [-0.9042433916127465, -0.350751806850695, -0.2435509365936616]
+      - [0.3394170828588514, -0.24428471613381283, -0.9083617238341836]
+    robot_time_minus_image_time_s: -0.016666666666666666
+
+  left_wrist:
+    source_key: left
+    camera_prim: Left_Wrist_Camera
+    parent_frame: left_palm
+    usd_parent_path: /G1/left_h5_base_link/left_palm
+    optical_frame: left_wrist_fit_optical
+    resolution: [848, 480]
+    fovy_deg: 59.02299711418064
+    fovx_deg: 90.0
+    K:
+      - [424.0, 0.0, 424.0]
+      - [0.0, 424.0, 240.0]
+      - [0.0, 0.0, 1.0]
+    distortion_model: plumb_bob
+    distortion_coeffs: [0.0, 0.0, 0.0, 0.0, 0.0]
+    clipping_range_m: [0.01, 10.0]
+    center_m: [0.09441587515039751, -0.08490935460924838, 0.023429266464889967]
+    R_parent_to_opencv:
+      - [0.26344733929466285, 0.9023529008145108, 0.34110810868432956]
+      - [0.9029903339915386, -0.35508339845036424, 0.24191783080787896]
+      - [0.3394170828588516, 0.24428471613381267, -0.9083617238341839]
+    robot_time_minus_image_time_s: -0.016666666666666666
