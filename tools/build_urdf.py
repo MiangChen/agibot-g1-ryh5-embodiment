@@ -148,14 +148,20 @@ def _extract_g1_base_from_usd(base_usd: Path, assembly: dict[str, Any], g1_mesh_
         if prim.HasAPI(UsdPhysics.MassAPI):
             ma = UsdPhysics.MassAPI(prim)
             m_val = ma.GetMassAttr().Get()
-            if m_val is not None and float(m_val) > 0:
-                mass = float(m_val)
+            if m_val is not None:
+                m_f = float(m_val)
+                if math.isfinite(m_f) and m_f > 0.0:
+                    mass = m_f
             c_val = ma.GetCenterOfMassAttr().Get()
             if c_val is not None:
-                com = [float(c_val[0]), float(c_val[1]), float(c_val[2])]
+                c_floats = [float(c_val[0]), float(c_val[1]), float(c_val[2])]
+                if all(math.isfinite(x) for x in c_floats):
+                    com = c_floats
             i_val = ma.GetDiagonalInertiaAttr().Get()
-            if i_val is not None and any(float(x) > 0 for x in i_val):
-                diag = [float(i_val[0]), float(i_val[1]), float(i_val[2])]
+            if i_val is not None:
+                i_floats = [float(i_val[0]), float(i_val[1]), float(i_val[2])]
+                if all(math.isfinite(x) and x >= 0.0 for x in i_floats) and any(x > 0.0 for x in i_floats):
+                    diag = [x if x > 0.0 else 1e-6 for x in i_floats]
 
         mesh_rel = None
         if name in link_meshes:

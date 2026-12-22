@@ -43,7 +43,7 @@
     },
     "urdf": {
       "urdf_file": "compiled/urdf/g1_ryh5.urdf",
-      "urdf_sha256": "adfb2b14925d6a56acb71517bc45c426c51403151a474a6e52c6808573bb6116",
+      "urdf_sha256": "de4c758bb57d958d42939105bb28f57b9e7181441fbdd2db36d1de37f4af24ad",
       "total_links": 81,
       "total_joints": 80,
       "actuated_joints": 48,

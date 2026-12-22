@@ -65,6 +65,27 @@ def test_compiled_urdf_self_contained() -> None:
     assert len(meshes) >= 50
     for rel in meshes:
         assert (urdf_path.parent / rel).is_file(), f"Missing mesh {rel}"
+    for link in root.findall("link"):
+        iner = link.find("inertial")
+        if iner is None:
+            continue
+        lname = link.attrib["name"]
+        orig = iner.find("origin")
+        if orig is not None:
+            for attr in ("xyz", "rpy"):
+                vals = [float(v) for v in orig.attrib.get(attr, "0 0 0").split()]
+                assert len(vals) == 3 and all(np.isfinite(vals)), f"Non-finite inertial {attr} on {lname}: {vals}"
+        mass_el = iner.find("mass")
+        if mass_el is not None:
+            m = float(mass_el.attrib["value"])
+            assert np.isfinite(m) and m >= 0.0, f"Invalid inertial mass on {lname}: {m}"
+        inertia_el = iner.find("inertia")
+        if inertia_el is not None:
+            for attr in ("ixx", "ixy", "ixz", "iyy", "iyz", "izz"):
+                v = float(inertia_el.attrib[attr])
+                assert np.isfinite(v), f"Non-finite inertia {attr} on {lname}: {v}"
+            for attr in ("ixx", "iyy", "izz"):
+                assert float(inertia_el.attrib[attr]) >= 0.0, f"Negative {attr} on {lname}"
 
 
 if __name__ == "__main__":
