@@ -36,8 +36,12 @@ agibot-g1-ryh5-embodiment/
 ├── compiled/                     # Auto-generated portable robot deliverables
 │   ├── usd/                      # Self-contained OpenUSD (g1_ryh5.usda + g1_base/)
 │   ├── urdf/                     # Self-contained URDF (g1_ryh5.urdf + meshes/)
-│   ├── ik/                       # GenieSim IK solver config (g1_solver.yaml)
+│   ├── ik/                       # Official GenieSim IK solver config (g1_solver.yaml)
 │   └── manifest.json             # Input spec SHA-256 & compiled artifact metadata
+├── sdk/                          # Framework-agnostic control SDK + official IK wheels
+│   ├── wheels/                   # Official GenieSim ik_solver wheels + SHA256SUMS
+│   └── g1_ryh5_sdk/              # Pure-Python SDK (G1Kinematics, map_ryh5_6_to_15, loaders)
+├── pyproject.toml                # Editable / wheel install metadata for g1-ryh5-sdk
 ├── tools/                        # Standalone offline compiler & verifier
 │   ├── common.py
 │   ├── build_usd.py
@@ -45,7 +49,8 @@ agibot-g1-ryh5-embodiment/
 │   ├── build_all.py
 │   └── verify_embodiment.py
 └── tests/
-    └── test_specs.py             # Pure-Python spec & checksum tests (no Isaac Sim needed)
+    ├── test_specs.py             # Pure-Python spec & checksum tests (no Isaac Sim needed)
+    └── test_sdk.py               # SDK, RY-H5 mapping, and official GenieSim IK tests
 ```
 
 ## Quick Usage
@@ -70,10 +75,28 @@ compiled/urdf/g1_ryh5.urdf
 - Camera optical frames (OpenCV convention: `+X` right, `+Y` down, `+Z` forward): `head_fit_optical`, `right_wrist_fit_optical`, `left_wrist_fit_optical`.
 - Fingertip frames: `{left,right}_{thumb,index,middle,ring,pinky}_fingertip`.
 
-### 3. Rebuild & Verify After Editing `spec/*.yaml`
+### 3. Install & Use the Control SDK (`g1_ryh5_sdk` + Official GenieSim `ik_solver`)
+```bash
+# 1. Install the official GenieSim C++ IK wheel matching your Python version (cp311 / cp312)
+pip install ./sdk/wheels/ik_solver-0.4.3-cp311-cp311-linux_x86_64.whl
+
+# 2. Install the framework-agnostic control SDK in editable mode
+pip install --no-deps -e .
+```
+```python
+from g1_ryh5_sdk import G1Kinematics, map_ryh5_6_to_15
+
+kin = G1Kinematics()  # loads compiled/urdf/g1_ryh5.urdf + compiled/ik/g1_solver.yaml
+hand_q15 = map_ryh5_6_to_15([0.85, 0.65, 0.82, 0.82, 0.82, 0.82], side="right")
+```
+
+### 4. Rebuild & Verify After Editing `spec/*.yaml`
 ```bash
 # Pure-Python spec & checksum verification (no Isaac Sim required)
 python3 tests/test_specs.py
+
+# SDK + official GenieSim IK verification
+python tests/test_sdk.py
 
 # Full compile (requires Python environment with OpenUSD / pxr)
 python tools/build_all.py
