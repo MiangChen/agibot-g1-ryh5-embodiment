@@ -29,51 +29,52 @@ objectives:
 
 active_joints:
   head:
-    - idx03_head_yaw_joint
-    - idx04_head_pitch_joint
+    - idx11_head_joint1
+    - idx12_head_joint2
 
   left_arm:
-    - idx05_left_arm_joint1
-    - idx06_left_arm_joint2
-    - idx07_left_arm_joint3
-    - idx08_left_arm_joint4
-    - idx09_left_arm_joint5
-    - idx10_left_arm_joint6
-    - idx11_left_arm_joint7
+    - idx21_arm_l_joint1
+    - idx22_arm_l_joint2
+    - idx23_arm_l_joint3
+    - idx24_arm_l_joint4
+    - idx25_arm_l_joint5
+    - idx26_arm_l_joint6
+    - idx27_arm_l_joint7
 
   right_arm:
-    - idx12_right_arm_joint1
-    - idx13_right_arm_joint2
-    - idx14_right_arm_joint3
-    - idx15_right_arm_joint4
-    - idx16_right_arm_joint5
-    - idx17_right_arm_joint6
-    - idx18_right_arm_joint7
+    - idx61_arm_r_joint1
+    - idx62_arm_r_joint2
+    - idx63_arm_r_joint3
+    - idx64_arm_r_joint4
+    - idx65_arm_r_joint5
+    - idx66_arm_r_joint6
+    - idx67_arm_r_joint7
 
   reduced_left_arm:
-    - idx05_left_arm_joint1
-    - idx06_left_arm_joint2
-    - idx07_left_arm_joint3
-    - idx08_left_arm_joint4
-    - idx09_left_arm_joint5
+    - idx21_arm_l_joint1
+    - idx22_arm_l_joint2
+    - idx23_arm_l_joint3
+    - idx24_arm_l_joint4
+    - idx25_arm_l_joint5
 
   reduced_right_arm:
-    - idx12_right_arm_joint1
-    - idx13_right_arm_joint2
-    - idx14_right_arm_joint3
-    - idx15_right_arm_joint4
-    - idx16_right_arm_joint5
+    - idx61_arm_r_joint1
+    - idx62_arm_r_joint2
+    - idx63_arm_r_joint3
+    - idx64_arm_r_joint4
+    - idx65_arm_r_joint5
 
 target_links:
   head:
     base: arm_base_link
     target:
-      - head_pitch_link
+      - head_link2
   left_arm:
     base: arm_base_link
     target:
-      - arm_left_link7
+      - arm_l_end_link
   right_arm:
     base: arm_base_link
     target:
-      - arm_right_link7
+      - arm_r_end_link
+
