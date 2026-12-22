@@ -6,23 +6,23 @@ schema_version: "1.0"
 articulation:
   root_prim: /G1
   enabled_self_collisions: false
-  solver_position_iteration_count: 16
-  solver_velocity_iteration_count: 2
+  solver_position_iteration_count: 32
+  solver_velocity_iteration_count: 4
 
 hand_rigid_bodies:
   disable_gravity: true
-  max_depenetration_velocity: 2.0
+  max_depenetration_velocity: 1.5
   collision_approximation: convexHull
-  contact_offset_m: 0.002
+  contact_offset_m: 0.001
   rest_offset_m: 0.0
 
 hand_contact_material:
   usd_path: /G1/Looks/RYH5CompliantMaterial
-  static_friction: 1.8
-  dynamic_friction: 1.5
+  static_friction: 1.3
+  dynamic_friction: 1.1
   restitution: 0.0
-  compliant_contact_stiffness: 4000.0
-  compliant_contact_damping: 30.0
+  compliant_contact_stiffness: 50000.0
+  compliant_contact_damping: 200.0
   friction_combine_mode: max
   restitution_combine_mode: min
 
@@ -39,12 +39,12 @@ hand_joint_defaults:
     type: force
     stiffness: 28.0
     damping: 2.2
-    max_force: 5.0
+    max_force: 1.5
   distal_drive:
     type: force
     stiffness: 18.0
     damping: 1.5
-    max_force: 3.0
+    max_force: 1.0
 
 # Reference actuator groups for Isaac Lab / RUABench / downstream adapters.
 actuators:
@@ -72,13 +72,13 @@ actuators:
     joint_names_expr: ["(right|left)_h5_(mjoint11|mjoint12|sjoint21|zjoint31|wjoint41|xjoint51)"]
     stiffness: 28.0
     damping: 2.2
-    effort_limit_sim: 5.0
+    effort_limit_sim: 1.5
     armature: 0.004
     friction: 0.02
   hand_distal:
     joint_names_expr: ["(right|left)_h5_(mjoint13|sjoint22|sjoint23|zjoint32|zjoint33|wjoint42|wjoint43|xjoint52|xjoint53)"]
     stiffness: 18.0
     damping: 1.5
-    effort_limit_sim: 3.0
+    effort_limit_sim: 1.0
     armature: 0.004
     friction: 0.02

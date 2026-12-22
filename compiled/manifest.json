@@ -4,7 +4,7 @@
   "spec_sha256": {
     "assembly.yaml": "4d69b39a1ce54d2afaacb4295a79a550f1c2856226c9d64c3c4808ae904c4b7e",
     "cameras.yaml": "68be94da0263f049f64261fc77fc5ded1237460eb859ce145e679152b83eca4b",
-    "physics_baseline.yaml": "6969fce5e47e1b8934a2b98c82ed9580d25db86319d0e9e8695d360eb388538a"
+    "physics_baseline.yaml": "13b3ffaee1e9ca84adb8a51d311559b3ee585f64be50fc9397a35788f6a5182c"
   },
   "compiled": {
     "usd": {
@@ -53,7 +53,7 @@
     },
     "ik_solver": {
       "path": "compiled/ik/g1_solver.yaml",
-      "sha256": "5661bcbfdb4e373a591b5c7e494e28303d079535bddf277c48aac0f8cdf659ec"
+      "sha256": "bd8cb5e4bfd41e904732ec0cd1f6b2ce5e15b5496a57c0bcdfd2dde4963d5396"
     }
   }
 }
