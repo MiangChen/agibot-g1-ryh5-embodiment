@@ -145,11 +145,18 @@ def check_spec_against_calibration(assembly: dict, cameras_spec: dict) -> dict[s
     max_cam_err = 0.0
     for cname, ccfg in cameras_spec["cameras"].items():
         ref = cal_cams[ccfg["source_key"]]
+        ref_center = np.asarray(ref["center_m"], dtype=np.float64)
+        ref_R = np.asarray(ref["R_parent_to_opencv"], dtype=np.float64)
+        if ccfg["parent_frame"] in ("right_h5_base_link", "left_h5_base_link"):
+            mkey = "right_hand" if ccfg["parent_frame"].startswith("right_") else "left_hand"
+            T_h5_palm = mount_transforms(assembly["mounts"][mkey])["T_h5_palm"]
+            ref_center = T_h5_palm[:3, 3] + T_h5_palm[:3, :3] @ ref_center
+            ref_R = ref_R @ T_h5_palm[:3, :3].T
         max_cam_err = max(
             max_cam_err,
             float(np.max(np.abs(np.asarray(ccfg["K"]) - np.asarray(ref["K"])))),
-            float(np.max(np.abs(np.asarray(ccfg["center_m"]) - np.asarray(ref["center_m"])))),
-            float(np.max(np.abs(np.asarray(ccfg["R_parent_to_opencv"]) - np.asarray(ref["R_parent_to_opencv"])))),
+            float(np.max(np.abs(np.asarray(ccfg["center_m"]) - ref_center))),
+            float(np.max(np.abs(np.asarray(ccfg["R_parent_to_opencv"]) - ref_R))),
         )
     assert max_cam_err < 1e-12
     return {"passed": True, "max_mount_pos_m": max_mount_pos, "max_mount_rot_deg": max_mount_rot, "max_cam_err": max_cam_err}
@@ -424,7 +431,10 @@ def check_live_physx_motion(assembly: dict, cameras_spec: dict) -> dict[str, Any
         else:
             mkey = "right_hand" if cname == "right_wrist" else "left_hand"
             mt = mount_transforms(assembly["mounts"][mkey])
-            T_expected = body_world_T(assembly["mounts"][mkey]["parent_frame"]) @ mt["T_parent_palm"] @ T_parent_cam
+            if ccfg["parent_frame"] == assembly["mounts"][mkey]["usd_body_frame"]:
+                T_expected = body_world_T(ccfg["parent_frame"]) @ T_parent_cam
+            else:
+                T_expected = body_world_T(assembly["mounts"][mkey]["parent_frame"]) @ mt["T_parent_palm"] @ T_parent_cam
 
         pos_err = float(np.linalg.norm(T_cam_live[:3, 3] - T_expected[:3, 3]))
         rot_err = _rot_err_deg(T_cam_live[:3, :3], T_expected[:3, :3])

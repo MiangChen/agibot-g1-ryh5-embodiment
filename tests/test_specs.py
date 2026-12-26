@@ -32,9 +32,16 @@ def test_specs_match_calibration_truth() -> None:
     cal_cams = json.loads(resolve_repo_path(assembly["sources"]["calibration_cameras_json"], ROOT).read_text(encoding="utf-8"))
     for cname, ccfg in cameras_spec["cameras"].items():
         ref = cal_cams[ccfg["source_key"]]
+        ref_center = np.asarray(ref["center_m"], dtype=np.float64)
+        ref_R = np.asarray(ref["R_parent_to_opencv"], dtype=np.float64)
+        if ccfg["parent_frame"] in ("right_h5_base_link", "left_h5_base_link"):
+            mkey = "right_hand" if ccfg["parent_frame"].startswith("right_") else "left_hand"
+            T_h5_palm = mount_transforms(assembly["mounts"][mkey])["T_h5_palm"]
+            ref_center = T_h5_palm[:3, 3] + T_h5_palm[:3, :3] @ ref_center
+            ref_R = ref_R @ T_h5_palm[:3, :3].T
         assert np.allclose(ccfg["K"], ref["K"], atol=1e-12)
-        assert np.allclose(ccfg["center_m"], ref["center_m"], atol=1e-12)
-        assert np.allclose(ccfg["R_parent_to_opencv"], ref["R_parent_to_opencv"], atol=1e-12)
+        assert np.allclose(ccfg["center_m"], ref_center, atol=1e-12)
+        assert np.allclose(ccfg["R_parent_to_opencv"], ref_R, atol=1e-12)
         assert ccfg["usd_parent_path"].startswith("/G1/")
 
     for key in ("right_hand", "left_hand"):

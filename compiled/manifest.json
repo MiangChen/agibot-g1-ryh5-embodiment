@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "spec_sha256": {
     "assembly.yaml": "4d69b39a1ce54d2afaacb4295a79a550f1c2856226c9d64c3c4808ae904c4b7e",
-    "cameras.yaml": "68be94da0263f049f64261fc77fc5ded1237460eb859ce145e679152b83eca4b",
+    "cameras.yaml": "a0effa3e5b3e979193551e5427318e3d217f4e7778a83e7d4b67593c5767661f",
     "physics_baseline.yaml": "13b3ffaee1e9ca84adb8a51d311559b3ee585f64be50fc9397a35788f6a5182c"
   },
   "compiled": {
@@ -23,8 +23,8 @@
         },
         "right_wrist": {
           "name": "right_wrist",
-          "prim_path": "/G1/right_h5_base_link/right_palm/Right_Wrist_Camera",
-          "parent_path": "/G1/right_h5_base_link/right_palm",
+          "prim_path": "/G1/right_h5_base_link/Right_Wrist_Camera",
+          "parent_path": "/G1/right_h5_base_link",
           "resolution": [
             848,
             480
@@ -32,8 +32,8 @@
         },
         "left_wrist": {
           "name": "left_wrist",
-          "prim_path": "/G1/left_h5_base_link/left_palm/Left_Wrist_Camera",
-          "parent_path": "/G1/left_h5_base_link/left_palm",
+          "prim_path": "/G1/left_h5_base_link/Left_Wrist_Camera",
+          "parent_path": "/G1/left_h5_base_link",
           "resolution": [
             848,
             480
@@ -43,7 +43,7 @@
     },
     "urdf": {
       "urdf_file": "compiled/urdf/g1_ryh5.urdf",
-      "urdf_sha256": "de4c758bb57d958d42939105bb28f57b9e7181441fbdd2db36d1de37f4af24ad",
+      "urdf_sha256": "cca28b267602bf72b205ef12f6b5f94686bae0c33b2fa002acd98f6a4ff5a5ce",
       "total_links": 81,
       "total_joints": 80,
       "actuated_joints": 48,

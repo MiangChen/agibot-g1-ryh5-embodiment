@@ -2042,14 +2042,14 @@
   </joint>
   <link name="right_wrist_fit_optical" />
   <joint name="right_wrist_fit_optical_fixed" type="fixed">
-    <parent link="right_palm" />
+    <parent link="right_h5_base_link" />
     <child link="right_wrist_fit_optical" />
-    <origin xyz="0.0937450343404 0.0822368095821 0.0238973256767" rpy="-2.87963288895 -0.346857345679 -1.29166335099" />
+    <origin xyz="-0.024873926712 0.0831870762954 0.0781684785784" rpy="-1.23279004365 -0.261836455674 -1.93983240328" />
   </joint>
   <link name="left_wrist_fit_optical" />
   <joint name="left_wrist_fit_optical_fixed" type="fixed">
-    <parent link="left_palm" />
+    <parent link="left_h5_base_link" />
     <child link="left_wrist_fit_optical" />
-    <origin xyz="0.0944158751504 -0.0849093546092 0.0234292664649" rpy="2.88131092256 -0.348095454623 1.28673559303" />
+    <origin xyz="-0.0243535345185 -0.0858472179677 0.0788499783868" rpy="1.23235973126 -0.266360578576 1.94148085795" />
   </joint>
 </robot>

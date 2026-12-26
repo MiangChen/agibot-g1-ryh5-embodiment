@@ -12,8 +12,8 @@ Independent, framework-agnostic, versioned robot embodiment package for **Agibot
 3. **One-way compilation (`raw_sources/` + `spec/` → `compiled/`)**: Never edit files under `compiled/` by hand. Edit `spec/*.yaml` and re-run `tools/build_all.py`.
 4. **Native moving camera hierarchy in OpenUSD**:
    - `/G1/body_link2/Head_Camera`
-   - `/G1/right_h5_base_link/right_palm/Right_Wrist_Camera`
-   - `/G1/left_h5_base_link/left_palm/Left_Wrist_Camera`
+   - `/G1/right_h5_base_link/Right_Wrist_Camera`
+   - `/G1/left_h5_base_link/Left_Wrist_Camera`
    All three cameras (and both palm shells / TCP frames) are nested directly inside moving PhysX rigid bodies, so they track torso and wrist motion natively in Isaac Sim, Isaac Lab, and any OpenUSD runtime without runtime reverse-kinematics workarounds.
 5. **Portable self-contained deliverables**:
    - Copy `compiled/usd/` anywhere on its own (`g1_ryh5.usda` + bundled `g1_base/`).
@@ -63,8 +63,8 @@ compiled/usd/g1_ryh5.usda
 - Articulation root: `/G1` (64 active rigid bodies, 64 active joints, 48 actuated DOFs: 2 torso + 2 head + 14 dual-arm + 30 dual-hand).
 - Calibrated USD cameras:
   - `/G1/body_link2/Head_Camera` (`1280x800`)
-  - `/G1/right_h5_base_link/right_palm/Right_Wrist_Camera` (`848x480`)
-  - `/G1/left_h5_base_link/left_palm/Left_Wrist_Camera` (`848x480`)
+  - `/G1/right_h5_base_link/Right_Wrist_Camera` (`848x480`)
+  - `/G1/left_h5_base_link/Left_Wrist_Camera` (`848x480`)
 
 ### 2. Consume in ROS 2 / Pinocchio / MuJoCo / Genesis / Drake
 Load:

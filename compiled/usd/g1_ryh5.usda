@@ -1525,28 +1525,6 @@ over "G1" (
                     uniform token subdivisionScheme = "none"
                 }
             }
-
-            def Camera "Right_Wrist_Camera"
-            {
-                float2 clippingRange = (0.01, 10)
-                custom double embodiment:cx = 424
-                custom double embodiment:cy = 240
-                custom double embodiment:fovx_deg = 90
-                custom double embodiment:fovy_deg = 59.02299711418064
-                custom double embodiment:fx = 424
-                custom double embodiment:fy = 424
-                custom string embodiment:name = "right_wrist"
-                custom int2 embodiment:resolution = (848, 480)
-                float focalLength = 1
-                float horizontalAperture = 2
-                float horizontalApertureOffset = 0
-                float verticalAperture = 1.1320754
-                float verticalApertureOffset = 0
-                quatd xformOp:orient = (0.7934461662872636, -0.00023120016559686343, -0.21405392925473601, -0.5697578811399944)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.09374503434039068, 0.08223680958209309, 0.023897325676724267)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
         }
 
         def Xform "right_tcp"
@@ -1554,6 +1532,28 @@ over "G1" (
             quatd xformOp:orient = (0.7122923139513988, 0.009345964759705188, 0.00403853942327314, 0.7018090927223719)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (-0.00397755723940197, 0.0013257888275212584, -0.016616424466229955)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Camera "Right_Wrist_Camera"
+        {
+            float2 clippingRange = (0.01, 10)
+            custom double embodiment:cx = 424
+            custom double embodiment:cy = 240
+            custom double embodiment:fovx_deg = 90
+            custom double embodiment:fovy_deg = 59.02299711418064
+            custom double embodiment:fx = 424
+            custom double embodiment:fy = 424
+            custom string embodiment:name = "right_wrist"
+            custom int2 embodiment:resolution = (848, 480)
+            float focalLength = 1
+            float horizontalAperture = 2
+            float horizontalApertureOffset = 0
+            float verticalAperture = 1.1320754
+            float verticalApertureOffset = 0
+            quatd xformOp:orient = (-0.41190311233841975, -0.3951263470557139, 0.709948862105313, 0.4125331612170129)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.024873926712005928, 0.08318707629540015, 0.07816847857844068)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
     }
@@ -2640,28 +2640,6 @@ over "G1" (
                     uniform token subdivisionScheme = "none"
                 }
             }
-
-            def Camera "Left_Wrist_Camera"
-            {
-                float2 clippingRange = (0.01, 10)
-                custom double embodiment:cx = 424
-                custom double embodiment:cy = 240
-                custom double embodiment:fovx_deg = 90
-                custom double embodiment:fovy_deg = 59.02299711418064
-                custom double embodiment:fx = 424
-                custom double embodiment:fy = 424
-                custom string embodiment:name = "left_wrist"
-                custom int2 embodiment:resolution = (848, 480)
-                float focalLength = 1
-                float horizontalAperture = 2
-                float horizontalApertureOffset = 0
-                float verticalAperture = 1.1320754
-                float verticalApertureOffset = 0
-                quatd xformOp:orient = (0.7948101127909752, 0.0007444813823588609, -0.21405275945518526, 0.5678536312486601)
-                double3 xformOp:scale = (1, 1, 1)
-                double3 xformOp:translate = (0.09441587515039751, -0.08490935460924838, 0.023429266464889967)
-                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
-            }
         }
 
         def Xform "left_tcp"
@@ -2669,6 +2647,28 @@ over "G1" (
             quatd xformOp:orient = (0.7122923139513988, -0.009345964759705188, 0.00403853942327314, -0.7018090927223719)
             double3 xformOp:scale = (1, 1, 1)
             double3 xformOp:translate = (-0.00397755723940197, -0.0013257888275212584, -0.016616424466229955)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+        }
+
+        def Camera "Left_Wrist_Camera"
+        {
+            float2 clippingRange = (0.01, 10)
+            custom double embodiment:cx = 424
+            custom double embodiment:cy = 240
+            custom double embodiment:fovx_deg = 90
+            custom double embodiment:fovy_deg = 59.02299711418064
+            custom double embodiment:fx = 424
+            custom double embodiment:fy = 424
+            custom string embodiment:name = "left_wrist"
+            custom int2 embodiment:resolution = (848, 480)
+            float focalLength = 1
+            float horizontalAperture = 2
+            float horizontalApertureOffset = 0
+            float verticalAperture = 1.1320754
+            float verticalApertureOffset = 0
+            quatd xformOp:orient = (-0.4128911451751167, 0.393422818180007, 0.7108942981045229, -0.4115442689356269)
+            double3 xformOp:scale = (1, 1, 1)
+            double3 xformOp:translate = (-0.024353534518456187, -0.08584721796765661, 0.0788499783867628)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
         }
     }
